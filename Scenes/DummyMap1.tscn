@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://cxj302nxplmnf"]
 
 [ext_resource type="Texture2D" uid="uid://br7e3wa1cxx5j" path="res://Materials/EnviDestDemoText.png" id="1_1apju"]
-[ext_resource type="PackedScene" uid="uid://btntnfln4jlei" path="res://Scenes/Destruction/DestructibleFloorPlaceholder.tscn" id="1_ayvhj"]
-[ext_resource type="PackedScene" uid="uid://blvoo1ejelp37" path="res://Scenes/Destruction/DestructibleWallPlaceholder.tscn" id="2_1apju"]
+[ext_resource type="PackedScene" uid="uid://btntnfln4jlei" path="res://Scenes/Destruction/Floor/DestructibleFloorPlaceholder.tscn" id="1_ayvhj"]
+[ext_resource type="PackedScene" uid="uid://blvoo1ejelp37" path="res://Scenes/Destruction/Wall/DestructibleWallPlaceholder.tscn" id="2_1apju"]
+[ext_resource type="PackedScene" uid="uid://puorrcej4u63" path="res://Scenes/Destruction/Wall/DestructibleDoorWallPlaceholder.tscn" id="4_gk0ph"]
 
 [sub_resource type="Curve" id="Curve_1apju"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.1, 1), 0.0, 0.0, 0, 0, Vector2(0.9, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -371,9 +372,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.00
 
 [node name="DestructibleWallPlaceholder37" parent="." unique_id=1787246114 instance=ExtResource("2_1apju")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.0000002, 2, -8)
-
-[node name="DestructibleWallPlaceholder39" parent="." unique_id=110501968 instance=ExtResource("2_1apju")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.0000005, 2, -4)
 
 [node name="DestructibleWallPlaceholder45" parent="." unique_id=12963217 instance=ExtResource("2_1apju")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.536743e-07, 6, 2)
@@ -1124,3 +1122,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -22,
 
 [node name="DestructibleWallPlaceholder81" parent="." unique_id=1761231913 instance=ExtResource("2_1apju")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -22, 6, -4)
+
+[node name="DestructibleDoorWallPlaceholder" parent="." unique_id=2059033886 instance=ExtResource("4_gk0ph")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 2, -4)

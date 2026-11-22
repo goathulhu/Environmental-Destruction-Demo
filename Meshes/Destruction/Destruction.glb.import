@@ -16,6 +16,8 @@ dest_files=["res://.godot/imported/Destruction.glb-1b95ef34855f91589a3ea61c03934
 nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false
@@ -39,6 +41,15 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "meshes": {
+"Destruction_DestructableSurfaceDoorWall": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/DestructableSurfaceDoorWall.res",
+"save_to_file/path": "uid://dri1rf00p3tpg"
+},
 "Destruction_DestructableSurfaceFloor": {
 "generate/lightmap_uv": 0,
 "generate/lods": 0,
@@ -66,6 +77,15 @@ _subresources={
 "save_to_file/fallback_path": "res://Meshes/Destruction/DestructionBlob.res",
 "save_to_file/path": "uid://ch816xao5g35b"
 },
+"Destruction_DoorWallBeamsSwitchFrame": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/DoorWallBeamsSwitchFrame.res",
+"save_to_file/path": "uid://hfit1m5kkqqj"
+},
 "Destruction_FloorBeams": {
 "generate/lightmap_uv": 0,
 "generate/lods": 0,
@@ -84,6 +104,15 @@ _subresources={
 "save_to_file/fallback_path": "res://Meshes/Destruction/FloorBeamsCollider.res",
 "save_to_file/path": "uid://dst4hwf2ykd75"
 },
+"Destruction_PreDoorWallBeamsSwitch": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/PreDoorWallBeamsSwitch.res",
+"save_to_file/path": "uid://c6mcyynbvc601"
+},
 "Destruction_PreWallBeamsSwitch": {
 "generate/lightmap_uv": 0,
 "generate/lods": 0,
@@ -92,6 +121,24 @@ _subresources={
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://Meshes/Destruction/PreWallBeamsSwitch.res",
 "save_to_file/path": "uid://qphw033mtax"
+},
+"Destruction_WallBeamsBottomFrame": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/WallBeamsBottomFrame.res",
+"save_to_file/path": "uid://ckcfyn3byurq6"
+},
+"Destruction_WallBeamsSwitchFrame": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/WallBeamsSwitchFrame.res",
+"save_to_file/path": "uid://bl5qmu1j5xlbv"
 },
 "Destruction_WallBeamsSwitchHigh": {
 "generate/lightmap_uv": 0,
@@ -119,8 +166,36 @@ _subresources={
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://Meshes/Destruction/WallBeamsSwitchMid.res",
 "save_to_file/path": "uid://4hnl4n30phh1"
+},
+"Destruction_WallBeamsTopFrame": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/WallBeamsTopFrame.res",
+"save_to_file/path": "uid://du6h0f1uloodb"
+},
+"Destruction_WallBeamsTopLow": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/WallBeamsTopLow.res",
+"save_to_file/path": "uid://fqd4h14v5hqs"
+},
+"Destruction_WallBeamsTopMid": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/WallBeamsTopMid.res",
+"save_to_file/path": "uid://b51d2lo6hrxwc"
 }
 }
 }
 gltf/naming_version=2
 gltf/embedded_image_handling=1
+gltf/texture_map_mode=0

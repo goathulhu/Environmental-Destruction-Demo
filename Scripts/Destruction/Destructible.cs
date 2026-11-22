@@ -3,10 +3,13 @@ using System;
 
 public partial class Destructible : CsgMesh3D
 {
-	protected GameManager GameManager;
+	public GameManager GameManager;
 	
 	[Export] public float DestScalMult = 1f;
 	protected float BakeTime = 0f;
+	
+	[Export] Node[] Placeholders;
+	bool Init = false;
 	
 	public override void _Ready()
 	{
@@ -40,5 +43,29 @@ public partial class Destructible : CsgMesh3D
 		NewDest.Scale *= DestScalMult * ScaleMult;
 		
 		BakeTime = GameManager.Rng.RandfRange(0.5f, 1f);
+		
+		if (Init) return;
+		
+		if (Placeholders != null && Placeholders.Length != 0)
+		{
+			foreach (Node3D Thing in Placeholders)
+			{
+				if (Thing is DestructionPlaceholder)
+				{
+					Node3D NewThing = (Node3D)((DestructionPlaceholder)Thing).Spawn(this).Instantiate();
+					GetParent().AddChild(NewThing);
+					NewThing.GlobalPosition = Thing.GlobalPosition;
+					NewThing.GlobalRotation = Thing.GlobalRotation;
+					NewThing.Scale = Thing.Scale;
+					
+					if (NewThing is CollapsableGroup)
+						GameManager.DestructionManager.QueueCollapsable(((CollapsableGroup)NewThing).PhysicsCollapsables);
+				}
+				
+				Thing.QueueFree();
+			}
+		}
+		
+		Init = true;
 	}
 }

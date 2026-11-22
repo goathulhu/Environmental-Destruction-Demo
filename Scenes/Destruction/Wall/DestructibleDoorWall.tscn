@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://b1daom1mmipqy"]
+
+[ext_resource type="Material" uid="uid://c4jxk1owsgcng" path="res://Materials/Wall.tres" id="1_6dwhw"]
+[ext_resource type="ArrayMesh" uid="uid://dri1rf00p3tpg" path="res://Meshes/Destruction/DestructableSurfaceDoorWall.res" id="2_y4est"]
+[ext_resource type="Script" uid="uid://dw6xcayjubgke" path="res://Scripts/Destruction/Destructible.cs" id="3_gy8qu"]
+[ext_resource type="Material" uid="uid://c8devu2tt17sb" path="res://Materials/WallBeams.tres" id="4_rd6do"]
+[ext_resource type="ArrayMesh" uid="uid://bsyb00xcpmb1y" path="res://Meshes/Destruction/DoorWallBeamsSwitchFrame.res" id="5_y4est"]
+[ext_resource type="ArrayMesh" uid="uid://c6mcyynbvc601" path="res://Meshes/Destruction/PreDoorWallBeamsSwitch.res" id="5_yuehk"]
+[ext_resource type="PackedScene" uid="uid://5vyw5cmsfx0v" path="res://Scenes/Destruction/DPWallBeam.tscn" id="6_6dwhw"]
+
+[node name="DestructibleDoorWall" type="Node3D" unique_id=155879927]
+
+[node name="DoorWall" type="CSGMesh3D" parent="." unique_id=2038983504 node_paths=PackedStringArray("Placeholders")]
+material_override = ExtResource("1_6dwhw")
+gi_mode = 0
+calculate_tangents = false
+use_collision = true
+mesh = ExtResource("2_y4est")
+script = ExtResource("3_gy8qu")
+DestScalMult = 1.5
+Placeholders = [NodePath("../BeamsPlaceholderMesh"), NodePath("../DpWallBeam1"), NodePath("../DpWallBeam2"), NodePath("../DpWallBeam3"), NodePath("../DpWallBeam4"), NodePath("../DpWallBeam5")]
+
+[node name="BeamsFrameMesh" type="MeshInstance3D" parent="." unique_id=1576739032]
+material_override = ExtResource("4_rd6do")
+gi_mode = 0
+mesh = ExtResource("5_y4est")
+
+[node name="BeamsPlaceholderMesh" type="MeshInstance3D" parent="." unique_id=1164296413]
+material_override = ExtResource("4_rd6do")
+gi_mode = 0
+mesh = ExtResource("5_yuehk")
+
+[node name="DpWallBeam1" parent="." unique_id=641164879 instance=ExtResource("6_6dwhw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, 0)
+
+[node name="DpWallBeam2" parent="." unique_id=357550004 instance=ExtResource("6_6dwhw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0, 0)
+
+[node name="DpWallBeam3" parent="." unique_id=34057398 instance=ExtResource("6_6dwhw")]
+Type = 1
+
+[node name="DpWallBeam4" parent="." unique_id=1426705609 instance=ExtResource("6_6dwhw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
+
+[node name="DpWallBeam5" parent="." unique_id=2126540400 instance=ExtResource("6_6dwhw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 0)

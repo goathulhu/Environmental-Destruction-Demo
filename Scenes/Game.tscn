@@ -700,6 +700,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("ViewportTexture_3f7vm")
+expand_mode = 1
 
 [node name="InputManager" type="Node" parent="." unique_id=1961793797]
 script = ExtResource("2_b2bpf")
@@ -838,7 +839,7 @@ axis_stretch_horizontal = 1
 script = ExtResource("16_lbihj")
 
 [node name="Viewport" type="SubViewport" parent="Node" unique_id=136591279]
-msaa_3d = 3
+use_taa = true
 size = Vector2i(2560, 1440)
 
 [node name="Player" type="Node3D" parent="Node/Viewport" unique_id=2034533338 node_paths=PackedStringArray("Controller", "BodyRotY", "Collider", "CameraTargetPos", "Fullbody", "PlayerView", "CameraMotionGlobal", "CamRotY", "CamRotX", "CameraMotionLocal", "PlayerCamera", "CameraOrientation", "SpreadR", "Director")]

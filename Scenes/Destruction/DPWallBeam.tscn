@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://5vyw5cmsfx0v"]
+
+[ext_resource type="Script" uid="uid://dk7t7t27y67y6" path="res://Scripts/Destruction/DPWallBeam.cs" id="1_gehll"]
+[ext_resource type="PackedScene" uid="uid://cqu6yns4ryn6l" path="res://Scenes/Destruction/Wall/Beams/WallBeamsSwitchHigh.tscn" id="2_tiw6d"]
+[ext_resource type="PackedScene" uid="uid://dx785aqnxyfml" path="res://Scenes/Destruction/Wall/Beams/WallBeamsSwitchLow.tscn" id="3_0h2yq"]
+[ext_resource type="PackedScene" uid="uid://blf5m3l7msge3" path="res://Scenes/Destruction/Wall/Beams/WallBeamsSwitchMid.tscn" id="4_uhwh3"]
+[ext_resource type="PackedScene" uid="uid://6pch7gni8u62" path="res://Scenes/Destruction/Wall/Beams/DoorWallBeamsSwitchHigh.tscn" id="5_ouof4"]
+
+[node name="DpWallBeam" type="Node3D" unique_id=641164879]
+script = ExtResource("1_gehll")
+FullBeamPrefabs = Array[PackedScene]([ExtResource("2_tiw6d"), ExtResource("3_0h2yq"), ExtResource("4_uhwh3")])
+DoorBeamPrefabs = Array[PackedScene]([ExtResource("5_ouof4")])
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=751455321]
+gizmo_extents = 0.5

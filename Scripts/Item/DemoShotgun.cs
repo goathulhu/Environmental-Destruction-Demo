@@ -95,14 +95,14 @@ public partial class DemoShotgun : Weapon
 		
 		float YVelocity = Mathf.Clamp(Player.Velocity.Y - (Player.IsGrounded ? Player.Force.GroundGravity : 0f), -6.66f, 10f);
 		JumpHangRot = new Vector3(
-			Mathf.Lerp(JumpHangRot.X, Mathf.DegToRad(YVelocity * -0.75f), DeltaTime * 8f), 
+			Mathf.Lerp(JumpHangRot.X, Mathf.DegToRad(YVelocity * -1.333f), DeltaTime * 4f), 
 			0f, 
 			0f
 		);
 		JumpHangPos = new Vector3(
 			0f, 
-			Mathf.Lerp(JumpHangPos.Y, YVelocity * -0.005f, DeltaTime * 16f), 
-			Mathf.Lerp(JumpHangPos.Z, Mathf.Abs(YVelocity) * 0.002f, DeltaTime * 12f)
+			Mathf.Lerp(JumpHangPos.Y, YVelocity * -0.008f, DeltaTime * 8f), 
+			Mathf.Lerp(JumpHangPos.Z, Mathf.Abs(YVelocity) * 0.00333f, DeltaTime * 6f)
 		);
 		
 		// breathe
@@ -113,7 +113,7 @@ public partial class DemoShotgun : Weapon
 		if (JitterTimer <= 0f)
 		{
 			JitterRotTarget = new Vector3(
-				Mathf.DegToRad(Rng.RandfRange(-JitterStrengthRot, JitterStrengthRot)),  
+				Mathf.DegToRad(Rng.RandfRange(-JitterStrengthRot, JitterStrengthRot)), 
 				Mathf.DegToRad(Rng.RandfRange(-JitterStrengthRot, JitterStrengthRot)), 
 				Mathf.DegToRad(Rng.RandfRange(-JitterStrengthRot, JitterStrengthRot)));
 			JitterPosTarget = new Vector3(

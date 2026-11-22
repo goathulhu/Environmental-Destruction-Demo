@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://puorrcej4u63"]
+
+[ext_resource type="Script" uid="uid://bal5xaydadjni" path="res://Scripts/Placeholder.cs" id="1_5kb7e"]
+[ext_resource type="PackedScene" uid="uid://b1daom1mmipqy" path="res://Scenes/Destruction/Wall/DestructibleDoorWall.tscn" id="2_nya6o"]
+[ext_resource type="Material" uid="uid://l8f05ym68v5w" path="res://Materials/Placeholder.tres" id="3_e5nen"]
+[ext_resource type="ArrayMesh" uid="uid://dri1rf00p3tpg" path="res://Meshes/Destruction/DestructableSurfaceDoorWall.res" id="4_nya6o"]
+[ext_resource type="ArrayMesh" uid="uid://c6mcyynbvc601" path="res://Meshes/Destruction/PreDoorWallBeamsSwitch.res" id="5_nya6o"]
+[ext_resource type="ArrayMesh" uid="uid://bsyb00xcpmb1y" path="res://Meshes/Destruction/DoorWallBeamsSwitchFrame.res" id="6_fy8t1"]
+
+[node name="DestructibleDoorWallPlaceholder" type="Node3D" unique_id=2141523424]
+script = ExtResource("1_5kb7e")
+SpawnDelay = 0.125
+Actual = ExtResource("2_nya6o")
+
+[node name="Mesh1" type="MeshInstance3D" parent="." unique_id=1871716391]
+material_override = ExtResource("3_e5nen")
+cast_shadow = 0
+mesh = ExtResource("4_nya6o")
+
+[node name="Mesh2" type="MeshInstance3D" parent="." unique_id=462460783]
+material_override = ExtResource("3_e5nen")
+cast_shadow = 0
+mesh = ExtResource("5_nya6o")
+
+[node name="Mesh3" type="MeshInstance3D" parent="." unique_id=1920902636]
+material_override = ExtResource("3_e5nen")
+cast_shadow = 0
+mesh = ExtResource("6_fy8t1")
