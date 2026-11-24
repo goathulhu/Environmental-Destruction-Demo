@@ -5,7 +5,7 @@
 [ext_resource type="Material" uid="uid://l8f05ym68v5w" path="res://Materials/Placeholder.tres" id="3_1gbus"]
 [ext_resource type="ArrayMesh" uid="uid://bg2nhpoj4shwa" path="res://Meshes/Destruction/DestructableSurfaceWall.res" id="4_ubjse"]
 [ext_resource type="ArrayMesh" uid="uid://qphw033mtax" path="res://Meshes/Destruction/PreWallBeamsSwitch.res" id="5_ubjse"]
-[ext_resource type="ArrayMesh" uid="uid://dcb5ydv8cdkqh" path="res://Meshes/Destruction/WallBeamsSwitchFrame.res" id="6_1qsll"]
+[ext_resource type="ArrayMesh" uid="uid://bl5qmu1j5xlbv" path="res://Meshes/Destruction/WallBeamsSwitchFrame.res" id="6_1qsll"]
 
 [node name="DestructibleWallPlaceholder" type="Node3D" unique_id=2141523424]
 script = ExtResource("1_0kq10")

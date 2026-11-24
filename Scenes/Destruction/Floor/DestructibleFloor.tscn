@@ -11,7 +11,7 @@ data = PackedVector3Array(0.92499995, -0.099999994, -2, 1.0749999, -0.099999994,
 
 [node name="DestructibleFloor" type="Node3D" unique_id=155879927]
 
-[node name="Floor" type="CSGMesh3D" parent="." unique_id=320254410]
+[node name="Floor" type="CSGMesh3D" parent="." unique_id=320254410 node_paths=PackedStringArray("Placeholders")]
 material_override = ExtResource("1_luakj")
 gi_mode = 0
 calculate_tangents = false
@@ -19,6 +19,7 @@ use_collision = true
 mesh = ExtResource("2_iwwfh")
 script = ExtResource("3_1n5ja")
 DestScalMult = 1.25
+Placeholders = []
 
 [node name="Beams" type="StaticBody3D" parent="." unique_id=430677441]
 

@@ -31,7 +31,6 @@ window/size/extend_to_title=true
 window/size/sharp_corners=true
 window/size/minimize_disabled=true
 window/size/maximize_disabled=true
-window/vsync/vsync_mode=0
 
 [dotnet]
 

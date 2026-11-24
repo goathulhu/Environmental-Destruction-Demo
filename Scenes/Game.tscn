@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://co3bi2lwtmj1" path="res://Scenes/Projectile.tscn" id="8_3cx6b"]
 [ext_resource type="PackedScene" uid="uid://cu6qhyjnbaa04" path="res://Scenes/Destruction/DestructionBlob.tscn" id="8_4q8tf"]
 [ext_resource type="PackedScene" uid="uid://b05x51u73gr18" path="res://Scenes/Destruction/OtherDestructionBlob.tscn" id="9_8r6kd"]
+[ext_resource type="PackedScene" uid="uid://bcy6wn8478b8m" path="res://Scenes/Destruction/DDD.tscn" id="11_8e0uq"]
 [ext_resource type="Shader" uid="uid://pi5x1413ak62" path="res://Materials/InventoryItem.gdshader" id="11_tfod6"]
 [ext_resource type="Script" uid="uid://m7ni2ynnbket" path="res://Scripts/Viewmodel/Viewmodel.cs" id="13_4q8tf"]
 [ext_resource type="Script" uid="uid://vcun4valwhi4" path="res://Scripts/Viewmodel/ViewmodelArms.cs" id="14_8r6kd"]
@@ -779,6 +780,7 @@ ProjectilePrefab = ExtResource("8_3cx6b")
 [node name="DestructionManager" type="Node" parent="." unique_id=578840477]
 script = ExtResource("5_2irst")
 Destructions = Array[PackedScene]([ExtResource("8_4q8tf"), ExtResource("9_8r6kd")])
+DestructionDebrisPrefab = ExtResource("11_8e0uq")
 
 [node name="Hud" type="Node" parent="." unique_id=2115804917]
 script = ExtResource("4_3so38")

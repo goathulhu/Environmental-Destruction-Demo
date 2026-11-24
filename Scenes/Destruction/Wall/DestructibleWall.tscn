@@ -4,7 +4,8 @@
 [ext_resource type="ArrayMesh" uid="uid://bg2nhpoj4shwa" path="res://Meshes/Destruction/DestructableSurfaceWall.res" id="2_icjv1"]
 [ext_resource type="Script" uid="uid://dw6xcayjubgke" path="res://Scripts/Destruction/Destructible.cs" id="3_1ljix"]
 [ext_resource type="Material" uid="uid://c8devu2tt17sb" path="res://Materials/WallBeams.tres" id="4_ep4fv"]
-[ext_resource type="ArrayMesh" uid="uid://dcb5ydv8cdkqh" path="res://Meshes/Destruction/WallBeamsSwitchFrame.res" id="8_smfk1"]
+[ext_resource type="PackedScene" uid="uid://bvun0tthu555a" path="res://test/DummyDebris.tscn" id="4_u33hy"]
+[ext_resource type="ArrayMesh" uid="uid://bl5qmu1j5xlbv" path="res://Meshes/Destruction/WallBeamsSwitchFrame.res" id="8_smfk1"]
 [ext_resource type="ArrayMesh" uid="uid://qphw033mtax" path="res://Meshes/Destruction/PreWallBeamsSwitch.res" id="8_u33hy"]
 [ext_resource type="PackedScene" uid="uid://5vyw5cmsfx0v" path="res://Scenes/Destruction/DPWallBeam.tscn" id="10_eax1i"]
 
@@ -19,6 +20,10 @@ mesh = ExtResource("2_icjv1")
 script = ExtResource("3_1ljix")
 DestScalMult = 1.5
 Placeholders = [NodePath("../BeamsPlaceholderMesh"), NodePath("../DpWallBeam1"), NodePath("../DpWallBeam2"), NodePath("../DpWallBeam3"), NodePath("../DpWallBeam4"), NodePath("../DpWallBeam5")]
+DebrisCount = 8
+DebrisPrefabs = Array[PackedScene]([ExtResource("4_u33hy")])
+DebrisDirection = Vector3(0, 0, 1)
+DebrisDepth = 0.068
 
 [node name="BeamsFrameMesh" type="MeshInstance3D" parent="." unique_id=155043082]
 material_override = ExtResource("4_ep4fv")

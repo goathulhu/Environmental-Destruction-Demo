@@ -9,16 +9,24 @@ public partial class DestructionManager : Node
 	
 	[Export] PackedScene[] Destructions;
 	
+	[Export] public PackedScene DestructionDebrisPrefab;
+	
 	private ICollapsable[] CollapsableQueue = new ICollapsable[512];
 	//private Collapsable[] CollapsableQueue = new Collapsable[64];
 	private bool HasQueuedCollapsables = false;
 	private int CurrentCollapsables = 0;
+	
 	private PhysicsCollapsable[] PhysicsCollapsableQueue = new PhysicsCollapsable[512];
 	private bool HasQueuedPhysicsCollapsables = false;
 	private int CurrentPhysicsCollapsables = 0;
+	
 	private (Vector3 At, string Type, float ScaleMult)[] DestructibleQueue = new (Vector3 At, string Type, float ScaleMult)[512];
 	private bool HasQueuedDestructions = false;
 	private int CurrentDestructions = 0;
+	
+	private Debrisable[] DebrisableQueue = new Debrisable[512];
+	private bool HasQueuedDebrisables = false;
+	private int CurrentDebrisables = 0;
 	
 	private float CheckTimer = 0f;
 	
@@ -31,12 +39,13 @@ public partial class DestructionManager : Node
 	
 	public override void _Process(double delta)
 	{
+		//if (HasQueuedDebrisables) CycleDebrisables();
 		if (HasQueuedCollapsables) CycleCollapsables();
 		if (HasQueuedDestructions) CycleDestructions();
 	}
 	
 	// --------------------------------------------------
-	// destructions
+	// destructables
 	// --------------------------------------------------
 	public void QueueDestruction((Vector3 At, string Type, float ScaleMult)[] Dests)
 	{
@@ -107,7 +116,7 @@ public partial class DestructionManager : Node
 		HasQueuedCollapsables = true;
 	}
 	
-	private void QueueCollapsable(ICollapsable Coll)
+	public void QueueCollapsable(ICollapsable Coll)
 	{
 		for (int I = 0; I < CurrentCollapsables; I++)
 		{
@@ -129,6 +138,33 @@ public partial class DestructionManager : Node
 		
 		CurrentCollapsables = 0;
 		HasQueuedCollapsables = false;
+	}
+	
+	// --------------------------------------------------
+	// debrisables
+	// --------------------------------------------------
+	public void QueueDebrisable(Debrisable Debr)
+	{
+		for (int I = 0; I < CurrentCollapsables; I++)
+		{
+			if (DebrisableQueue[I] == Debr) return;
+		}
+		
+		CurrentDebrisables += 1;
+		DebrisableQueue[CurrentDebrisables - 1] = Debr;
+		
+		HasQueuedDebrisables = true;
+	}
+	
+	private void CycleDebrisables()
+	{
+		for (int I = 0; I < CurrentDebrisables; I++)
+		{
+			DebrisableQueue[I].Tag();
+		}
+		
+		CurrentDebrisables = 0;
+		HasQueuedDebrisables = false;
 	}
 	
 	private (bool Success, PackedScene Scene) GetDestruction(string Type)

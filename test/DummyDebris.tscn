@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bvun0tthu555a"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_ovddr"]
+radius = 0.1
+height = 0.2
+radial_segments = 8
+rings = 4
+
+[node name="DummyDebris" type="Node3D" unique_id=582303911]
+
+[node name="Mesh1" type="MeshInstance3D" parent="." unique_id=1660170932]
+mesh = SubResource("SphereMesh_ovddr")

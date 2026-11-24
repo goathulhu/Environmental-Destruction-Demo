@@ -11,6 +11,11 @@ public partial class Destructible : CsgMesh3D
 	[Export] Node[] Placeholders;
 	bool Init = false;
 	
+	[Export] public int DebrisCount = 0;
+	[Export] public PackedScene[] DebrisPrefabs;
+	[Export] public Vector3 DebrisDirection = Vector3.One;
+	[Export] public float DebrisDepth = 0.1f;
+	
 	public override void _Ready()
 	{
 		GameManager = (GameManager)GetTree().Root.FindChild("GameManager", true, false);
@@ -41,6 +46,37 @@ public partial class Destructible : CsgMesh3D
 		NewDest.GlobalPosition = At;
 		NewDest.GlobalRotation = Orientation;
 		NewDest.Scale *= DestScalMult * ScaleMult;
+		
+		if (DebrisCount > 0)
+		{
+			Debrisable Debra = (Debrisable)GameManager.DestructionManager.DestructionDebrisPrefab.Instantiate();
+			AddChild(Debra);
+			Debra.GlobalPosition = At;
+			Debra.Rotation = Vector3.Zero;
+			//Debra.Momma = this;
+			//GameManager.DestructionManager.QueueDebrisable(Debra);
+			Debra.SMS(this);
+			/*for (int I = 0; I < DebrisCount; I++)
+			{
+				Vector3 Goal = (
+					Debra.GlobalBasis.X * GameManager.Rng.RandfRange(-1f, 1f) + 
+					Debra.GlobalBasis.Y * GameManager.Rng.RandfRange(-1f, 1f)).Normalized();
+				var Result = GameManager.Raycast(Debra.GlobalPosition, Debra.GlobalPosition + Goal);
+				if (Result.DidHit && Result.Collider != this)
+				{
+					Node3D Debris;
+					if (DebrisPrefabs.Length > 1)
+						Debris = (Node3D)DebrisPrefabs[GameManager.Rng.RandiRange(0, DebrisPrefabs.Length - 1)].Instantiate();
+					else
+						Debris = (Node3D)DebrisPrefabs[0].Instantiate();
+					GetParent().AddChild(Debris);
+					Debris.GlobalPosition = Result.Position;
+					Debris.LookAt(Debra.GlobalPosition, Debris.GlobalPosition - Debra.GlobalBasis.Z);
+				}
+			}*/
+		}
+		
+		//Debra.QueueFree();
 		
 		BakeTime = GameManager.Rng.RandfRange(0.5f, 1f);
 		
