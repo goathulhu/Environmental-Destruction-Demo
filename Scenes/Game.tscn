@@ -12,7 +12,6 @@
 [ext_resource type="PackedScene" uid="uid://co3bi2lwtmj1" path="res://Scenes/Projectile.tscn" id="8_3cx6b"]
 [ext_resource type="PackedScene" uid="uid://cu6qhyjnbaa04" path="res://Scenes/Destruction/DestructionBlob.tscn" id="8_4q8tf"]
 [ext_resource type="PackedScene" uid="uid://b05x51u73gr18" path="res://Scenes/Destruction/OtherDestructionBlob.tscn" id="9_8r6kd"]
-[ext_resource type="PackedScene" uid="uid://bcy6wn8478b8m" path="res://Scenes/Destruction/DDD.tscn" id="11_8e0uq"]
 [ext_resource type="Shader" uid="uid://pi5x1413ak62" path="res://Materials/InventoryItem.gdshader" id="11_tfod6"]
 [ext_resource type="Script" uid="uid://m7ni2ynnbket" path="res://Scripts/Viewmodel/Viewmodel.cs" id="13_4q8tf"]
 [ext_resource type="Script" uid="uid://vcun4valwhi4" path="res://Scripts/Viewmodel/ViewmodelArms.cs" id="14_8r6kd"]
@@ -40,6 +39,89 @@ shader_parameter/screen_texture = SubResource("ViewportTexture_3jf1l")
 viewport_path = NodePath("Node/Viewport")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_71axn"]
+
+[sub_resource type="CSharpScript" id="CSharpScript_raj38"]
+script/source = "using Godot;
+using System;
+
+public partial class Debrisable : Node3D
+{
+	bool Did = false;
+	bool DidFull = false;
+	Vector3 Origin = Vector3.Zero;
+	public Destructible Momma;
+	
+	public void SMS(Destructible NewMomma)
+	{
+		Momma = NewMomma;
+		
+		this.Reparent(Momma.GetParent());
+		//Momma.GameManager.DestructionManager.QueueDebrisable(this);
+	}
+	
+	public void Tag()
+	{
+		
+	}
+	
+	//public async void Tag()
+	public override void _Process(double delta)
+	{
+		//await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+		if (!Did) { Did = true; return; }
+		if (!DidFull) { DidFull = true; return; }
+		
+		Origin = Position;
+		
+		Position = Origin + Momma.DebrisDirection.Normalized() * Momma.DebrisDepth;
+		Loop();
+		
+		Position = Origin + Momma.DebrisDirection.Normalized() * -Momma.DebrisDepth;
+		Loop();
+		
+		Position = Origin;
+		//this.Reparent(Momma.GetParent());
+		//DidFull = true;
+		QueueFree();
+	}
+	
+	private void Loop()
+	{
+		for (int I = 0; I < Momma.DebrisCount; I++)
+		{
+			Vector3 Goal = (GlobalBasis.X * Momma.GameManager.Rng.RandfRange(-1f, 1f) + 
+				GlobalBasis.Y * Momma.GameManager.Rng.RandfRange(-1f, 1f)).Normalized() * 2f;
+			var Result = Momma.GameManager.Raycast(GlobalPosition, GlobalPosition + Goal);
+			if (Result.DidHit && Result.Collider == Momma)
+			{
+				Node3D Debris;
+				if (Momma.DebrisPrefabs.Length > 1)
+					Debris = (Node3D)Momma.DebrisPrefabs[Momma.GameManager.Rng.RandiRange(0, Momma.DebrisPrefabs.Length - 1)].Instantiate();
+				else
+					Debris = (Node3D)Momma.DebrisPrefabs[0].Instantiate();
+				Momma.GetParent().AddChild(Debris);
+				Debris.GlobalPosition = Result.Position;
+				Debris.LookAt(GlobalPosition, Debris.GlobalPosition - GlobalBasis.Z);
+			}
+		}
+	}
+}
+"
+
+[sub_resource type="PackedScene" id="PackedScene_8e0uq"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [],
+"names": PackedStringArray("DDD", "script", "Node3D"),
+"node_count": 1,
+"node_ids": PackedInt32Array(1130307622),
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 2, 0, -1, 1, 1, 0, 0),
+"variants": [SubResource("CSharpScript_raj38")],
+"version": 3
+}
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8e0uq"]
 shader = ExtResource("11_tfod6")
@@ -780,7 +862,7 @@ ProjectilePrefab = ExtResource("8_3cx6b")
 [node name="DestructionManager" type="Node" parent="." unique_id=578840477]
 script = ExtResource("5_2irst")
 Destructions = Array[PackedScene]([ExtResource("8_4q8tf"), ExtResource("9_8r6kd")])
-DestructionDebrisPrefab = ExtResource("11_8e0uq")
+DestructionDebrisPrefab = SubResource("PackedScene_8e0uq")
 
 [node name="Hud" type="Node" parent="." unique_id=2115804917]
 script = ExtResource("4_3so38")
@@ -864,6 +946,7 @@ Director = NodePath("PlayerView/CameraMotionGlobal/CamRotY/CamRotX/CameraMotionL
 [node name="PlayerController" type="CharacterBody3D" parent="Node/Viewport/Player" unique_id=2137626878]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
 collision_layer = 2
+collision_mask = 9
 wall_min_slide_angle = 0.0
 floor_constant_speed = true
 floor_snap_length = 0.05

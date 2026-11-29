@@ -87,7 +87,8 @@ public abstract partial class Weapon : Item
 		
 		var Result = GameManager.Raycast(
 			Player.CameraOrientation.GlobalPosition, 
-			Player.CameraOrientation.GlobalPosition - Player.Director.GlobalBasis.Z * PalletRange);
+			Player.CameraOrientation.GlobalPosition - Player.Director.GlobalBasis.Z * PalletRange, 
+			(1 << 1 - 1));
 		if (Result.DidHit) DestructionManager.QueueDestruction(Result.Position, "DestructionBlob");
 		
 		//Override.ForcePlay("Shot");

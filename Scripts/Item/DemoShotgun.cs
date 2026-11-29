@@ -42,7 +42,8 @@ public partial class DemoShotgun : Weapon
 		
 		var Result = GameManager.Raycast(
 			Player.CameraOrientation.GlobalPosition, 
-			Player.CameraOrientation.GlobalPosition - Player.Director.GlobalBasis.Z * PalletRange);
+			Player.CameraOrientation.GlobalPosition - Player.Director.GlobalBasis.Z * PalletRange, 
+			(1 << 1 - 1) | (1 << 4 - 1));
 		if (Result.DidHit)
 			DestructionManager.QueueDestruction(Result.Position, "DestructionBlob");
 		
@@ -65,11 +66,6 @@ public partial class DemoShotgun : Weapon
 		{
 			Override.Play("Idle", 0.2f);
 			Sprinting = false;
-		}
-		
-		if (GameManager.InputManager.Hold("primary") && !Sprinting)
-		{
-			Override.ForcePlay("Shot");
 		}
 		*/
 		
@@ -95,14 +91,14 @@ public partial class DemoShotgun : Weapon
 		
 		float YVelocity = Mathf.Clamp(Player.Velocity.Y - (Player.IsGrounded ? Player.Force.GroundGravity : 0f), -6.66f, 10f);
 		JumpHangRot = new Vector3(
-			Mathf.Lerp(JumpHangRot.X, Mathf.DegToRad(YVelocity * -1.333f), DeltaTime * 4f), 
+			Mathf.Lerp(JumpHangRot.X, Mathf.DegToRad(YVelocity * -1.333f), DeltaTime * 5f), 
 			0f, 
 			0f
 		);
 		JumpHangPos = new Vector3(
 			0f, 
-			Mathf.Lerp(JumpHangPos.Y, YVelocity * -0.008f, DeltaTime * 8f), 
-			Mathf.Lerp(JumpHangPos.Z, Mathf.Abs(YVelocity) * 0.00333f, DeltaTime * 6f)
+			Mathf.Lerp(JumpHangPos.Y, YVelocity * -0.008f, DeltaTime * 9f), 
+			Mathf.Lerp(JumpHangPos.Z, Mathf.Abs(YVelocity) * 0.00333f, DeltaTime * 7f)
 		);
 		
 		// breathe

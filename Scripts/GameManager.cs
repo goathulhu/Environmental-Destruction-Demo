@@ -2,11 +2,15 @@ using Godot;
 
 public partial class GameManager : Node3D
 {
+	// collision layers
+	// 01 default
+	// 02 player
+	// 03
 	private float DeltaTime = 0f;
 	
 	public float GlobalDeltaTime = 0f;
 	public float GlobalTimeScale = 1f;
-
+	
 	// references
 	public InputManager InputManager;
 	public Console Console;
@@ -99,20 +103,22 @@ public partial class GameManager : Node3D
 		return ConsoleOpen;
 	}
 	
-	public (bool DidHit, Vector3 Position, Vector3 Normal, Node Collider) Raycast(Vector3 From, Vector3 To)
+	public (bool DidHit, Vector3 Position, Vector3 Normal, Node Collider) Raycast(Vector3 From, Vector3 To, uint CollisionMask)
 	{
 		Ray.GlobalPosition = From;
 		Ray.TargetPosition = To - From;
+		Ray.CollisionMask = CollisionMask;
 		
 		Ray.ForceRaycastUpdate();
 		
 		return (Ray.IsColliding(), Ray.GetCollisionPoint(), Ray.GetCollisionNormal(), (Node)Ray.GetCollider());
 	}
 	
-	public (bool DidHit, Node[] Colliders) Spherecast(Vector3 At, float Radius)
+	public (bool DidHit, Node[] Colliders) Spherecast(Vector3 At, float Radius, uint CollisionMask)
 	{
 		Sphere.GlobalPosition = At;
 		((SphereShape3D)Sphere.Shape).Radius = Radius;
+		Sphere.CollisionMask = CollisionMask;
 		
 		Sphere.ForceShapecastUpdate();
 		

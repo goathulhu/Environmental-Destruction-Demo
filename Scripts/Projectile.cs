@@ -54,7 +54,7 @@ public partial class Projectile : Node3D
 		VisualPosition += Velocity * Delta;
 		
 		JustBounced = false;
-		var Result = GameManager.Raycast(LastPos, InternalPosition);
+		var Result = GameManager.Raycast(LastPos, InternalPosition, (1 << 1 - 1));
 		if (Result.DidHit)
 		{
 			GameManager.DestructionManager.QueueDestruction(Result.Position, "DestructionBlob");

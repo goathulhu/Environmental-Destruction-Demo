@@ -8,7 +8,7 @@ public partial class Placeholder : Node3D
 	private float SpawnDelayTimer = 0f;
 	[Export] private float SpawnDelay = 0.001f;
 	
-	[Export] PackedScene Actual;
+	[Export] PackedScene[] Actuals;
 	
 	public override void _Process(double delta)
 	{
@@ -20,11 +20,14 @@ public partial class Placeholder : Node3D
 	
 	private void Swap()
 	{
-		Node3D NewMe = (Node3D)Actual.Instantiate();
-		GetParent().AddChild(NewMe, true);
-		NewMe.GlobalPosition = GlobalPosition;
-		NewMe.GlobalRotation = GlobalRotation;
-		NewMe.Scale = Scale;
+		foreach (PackedScene ActualScene in Actuals)
+		{
+			Node3D Actual = (Node3D)ActualScene.Instantiate();
+			GetParent().AddChild(Actual, true);
+			Actual.GlobalPosition = GlobalPosition;
+			Actual.GlobalRotation = GlobalRotation;
+			Actual.Scale = Scale;
+		}
 		
 		QueueFree();
 	}

@@ -234,7 +234,7 @@ public partial class Player : Node3D
 		
 		BodyRotY.Rotation = new Vector3(0f, CamRotY.Rotation.Y, 0f);
 		
-		while (GameManager.Raycast(Controller.GlobalPosition + Vector3.Up * (ColliderShape.Height - 0.1f), Controller.GlobalPosition + Vector3.Up * 0.1f).DidHit)
+		while (GameManager.Raycast(Controller.GlobalPosition + Vector3.Up * (ColliderShape.Height - 0.1f), Controller.GlobalPosition + Vector3.Up * 0.1f, (1 << 1 - 1)).DidHit)
 			Controller.GlobalPosition += Vector3.Up * 0.1f;
 		
 		//Fullbody.GlobalPosition = Fullbody.GlobalPosition.Lerp(
@@ -309,7 +309,8 @@ public partial class Player : Node3D
 		{
 			var Result = GameManager.Raycast(
 				Controller.GlobalPosition + Vector3.Up * (I * StepHeightPerStage), 
-				Controller.GlobalPosition + (Velocity.XZActual * StepDistance) + Vector3.Up * (I * StepHeightPerStage));
+				Controller.GlobalPosition + (Velocity.XZActual * StepDistance) + Vector3.Up * (I * StepHeightPerStage), 
+				(1 << 1 - 1));
 			
 			if (Result.DidHit) LastHit = I;
 		}
@@ -318,12 +319,13 @@ public partial class Player : Node3D
 		{
 			var Result = GameManager.Raycast(
 				Controller.GlobalPosition + Vector3.Up * ((LastHit + 1) * StepHeightPerStage), 
-				Controller.GlobalPosition + (Velocity.XZActual * LongStepDistance) + Vector3.Up * ((LastHit + 1) * StepHeightPerStage));
+				Controller.GlobalPosition + (Velocity.XZActual * LongStepDistance) + Vector3.Up * ((LastHit + 1) * StepHeightPerStage), 
+				(1 << 1 - 1));
 			
 			if (Result.DidHit) return;
 			
 			//if (CoyoteTimer <= 0f) Viewmodel.Land();
-			if (GameManager.Raycast(Controller.GlobalPosition, Controller.GlobalPosition + Vector3.Up * -0.25f).DidHit)
+			if (GameManager.Raycast(Controller.GlobalPosition, Controller.GlobalPosition + Vector3.Up * -0.25f, (1 << 1 - 1)).DidHit)
 			{
 				CoyoteTimer = CoyoteTime;
 				Velocity.Y = Velocity.YTarget = Force.GroundGravity;

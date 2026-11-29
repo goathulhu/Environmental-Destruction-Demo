@@ -9,24 +9,18 @@ public partial class PhysicsCollapsable : RigidBody3D, ICollapsable
 	[Export] protected Node3D[] VisualProbes;
 	[Export] protected string Dest = "";
 	
-	protected bool PlsDie = false;
-	protected bool Died = false;
+	protected bool Dead = false;
 	
 	public override void _Ready()
 	{
 		GameManager = (GameManager)GetTree().Root.FindChild("GameManager", true, false);
 		
-		EarlyCheck();
-	}
-	
-	public override void _Process(double delta)
-	{
-		if (PlsDie && !Died) CommitDie();
+		//EarlyCheck();
 	}
 	
 	void ICollapsable.Tag()
 	{
-		if (PlsDie) return;
+		if (Dead) return;
 		
 		foreach (Node3D Probe in StructureProbes)
 		{
@@ -35,13 +29,13 @@ public partial class PhysicsCollapsable : RigidBody3D, ICollapsable
 		
 		if (Dest != "") GameManager.DestructionManager.QueueDestruction(GlobalPosition, Dest);
 		
-		PlsDie = true;
+		CommitDie();
 	}
 	
 	private bool CheckPoint(Node3D Probe)
 	{
-		return (GameManager.Raycast(Probe.GlobalPosition, Probe.GlobalPosition - Probe.GlobalBasis.Z * 0.15f).DidHit && 
-			GameManager.Raycast(Probe.GlobalPosition, Probe.GlobalPosition + Probe.GlobalBasis.Z * 0.15f).DidHit);
+		return (GameManager.Raycast(Probe.GlobalPosition, Probe.GlobalPosition - Probe.GlobalBasis.Z * 0.15f, (1 << 1 - 1)).DidHit && 
+			GameManager.Raycast(Probe.GlobalPosition, Probe.GlobalPosition + Probe.GlobalBasis.Z * 0.15f, (1 << 1 - 1)).DidHit);
 	}
 	
 	private async void EarlyCheck()
@@ -59,8 +53,7 @@ public partial class PhysicsCollapsable : RigidBody3D, ICollapsable
 	protected virtual void CommitDie()
 	{
 		SetFreezeEnabled(false);
-		SetCollisionLayerValue(1, false);
-		SetCollisionLayerValue(3, true);
+		CollisionLayer = (1 << 3 - 1);
 		SetAxisVelocity(new Vector3(
 			GameManager.Rng.RandfRange(-1f, 1f), 
 			1f, 
@@ -70,6 +63,6 @@ public partial class PhysicsCollapsable : RigidBody3D, ICollapsable
 			0f, 
 			GameManager.Rng.RandfRange(-1f, 1f)) * 0.25f);
 		
-		Died = true;
+		Dead = true;
 	}
 }

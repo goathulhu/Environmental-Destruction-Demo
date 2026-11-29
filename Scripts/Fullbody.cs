@@ -34,7 +34,10 @@ public partial class Fullbody : Node3D
 	{
 		DeltaTime = GameManager.GlobalDeltaTime;
 		
-		FootPivot.GlobalPosition = new(Player.PlayerView.GlobalPosition.X, Player.Controller.GlobalPosition.Y, Player.PlayerView.GlobalPosition.Z);
+		FootPivot.GlobalPosition = new(
+			Player.PlayerView.GlobalPosition.X, 
+			Player.Controller.GlobalPosition.Y, 
+			Player.PlayerView.GlobalPosition.Z);
 		
 		Vector2 InputVector = InputManager.GetMovementInputVector();
 		DiaRot = Mathf.Lerp(DiaRot, InputVector.X * -InputVector.Y * Mathf.DegToRad(45f), DeltaTime * 4f);
@@ -71,10 +74,8 @@ public partial class Fullbody : Node3D
 					(Mathf.Sin((WalkTimer + UpDownOffset + LeftRightOffset) * WalkSpeed) * Mathf.Abs(Mathf.Sin((WalkTimer + UpDownOffset + LeftRightOffset) * WalkSpeed))) * 0.6f + 0.4f
 				), FootLerp);
 				
-				FootPivot.Rotation = new Vector3(0f, Mathf.DegToRad(LRHang * 45f) + Mathf.Sin((WalkTimer + 0.2f) * WalkSpeed) * Mathf.DegToRad(7.5f) + DiaRot, 0f);
-				HipPivot.Rotation = new Vector3(0f, Mathf.DegToRad(LRHang * 45f) + Mathf.Sin((WalkTimer + 0.2f) * WalkSpeed) * Mathf.DegToRad(15f) + DiaRot, 0f);
-				//FootPivot.Rotation = new Vector3(0f, Mathf.DegToRad(LRHang * 45f), 0f);
-				//HipPivot.Rotation = new Vector3(0f, Mathf.DegToRad(LRHang * 45f), 0f);
+				FootPivot.Rotation = new Vector3(0f, Mathf.DegToRad(LRHang * 45f) + Mathf.Sin((WalkTimer + 0.2f) * WalkSpeed) * Mathf.DegToRad(5f) + DiaRot, 0f);
+				HipPivot.Rotation = new Vector3(0f, Mathf.DegToRad(LRHang * 45f) + Mathf.Sin((WalkTimer + 0.2f) * WalkSpeed) * Mathf.DegToRad(10f) + DiaRot, 0f);
 			}
 			else
 			{
@@ -95,8 +96,10 @@ public partial class Fullbody : Node3D
 						(Mathf.Sin((WalkTimer + UpDownOffset + LeftRightOffset) * WalkSpeed) * Mathf.Abs(Mathf.Sin((WalkTimer + UpDownOffset + LeftRightOffset) * WalkSpeed))) * 0.35f + 0.35f
 					), FootLerp);
 					
-					FootPivot.Rotation = new Vector3(0f, Mathf.DegToRad(LRHang * 45f) + Mathf.Sin((WalkTimer + 0.2f) * WalkSpeed) * Mathf.DegToRad(5f) + DiaRot, 0f);
-					HipPivot.Rotation = new Vector3(0f, Mathf.DegToRad(LRHang * 45f) + Mathf.Sin((WalkTimer + 0.2f) * WalkSpeed) * Mathf.DegToRad(10f) + DiaRot, 0f);
+					//FootPivot.Rotation = new Vector3(0f, Mathf.DegToRad(LRHang * 45f) + Mathf.Sin((WalkTimer + 0.2f) * WalkSpeed) * Mathf.DegToRad(7.5f) + DiaRot, 0f);
+					//HipPivot.Rotation = new Vector3(0f, Mathf.DegToRad(LRHang * 45f) + Mathf.Sin((WalkTimer + 0.2f) * WalkSpeed) * Mathf.DegToRad(15f) + DiaRot, 0f);
+					FootPivot.Rotation = new Vector3(0f, Mathf.DegToRad(LRHang * 45f) + DiaRot, 0f);
+					HipPivot.Rotation = new Vector3(0f, Mathf.DegToRad(LRHang * 45f) + DiaRot, 0f);
 				}
 				else
 				{

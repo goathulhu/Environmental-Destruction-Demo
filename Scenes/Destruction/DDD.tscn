@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://bcy6wn8478b8m"]
-
-[ext_resource type="Script" uid="uid://brea1b3mmymc0" path="res://Scripts/Destruction/Debrisable.cs" id="1_ovddr"]
-
-[node name="DDD" type="Node3D" unique_id=1130307622]
-script = ExtResource("1_ovddr")

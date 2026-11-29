@@ -70,53 +70,6 @@ spot_range = 64.0
 spot_attenuation = 0.0
 spot_angle_attenuation = 0.0
 
-[node name="CustomLighting2" type="Node3D" parent="." unique_id=419271922]
-visible = false
-
-[node name="OmniLight3D2" type="OmniLight3D" parent="CustomLighting2" unique_id=724950043]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 3.5, -16)
-light_indirect_energy = 0.0
-light_specular = 0.0
-light_bake_mode = 0
-shadow_enabled = true
-shadow_bias = 0.0
-shadow_normal_bias = 2.0
-shadow_blur = 10.0
-omni_range = 16.0
-
-[node name="OmniLight3D6" type="OmniLight3D" parent="CustomLighting2" unique_id=1637092013]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
-light_indirect_energy = 0.0
-light_specular = 0.0
-light_bake_mode = 0
-shadow_enabled = true
-shadow_bias = 0.0
-shadow_normal_bias = 2.0
-shadow_blur = 10.0
-omni_range = 16.0
-
-[node name="OmniLight3D3" type="OmniLight3D" parent="CustomLighting2" unique_id=1539144900]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 7.5, 0)
-light_indirect_energy = 0.0
-light_specular = 0.0
-light_bake_mode = 0
-shadow_enabled = true
-shadow_bias = 0.0
-shadow_normal_bias = 2.0
-shadow_blur = 10.0
-omni_range = 16.0
-
-[node name="OmniLight3D7" type="OmniLight3D" parent="CustomLighting2" unique_id=1561924185]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, -16)
-light_indirect_energy = 0.0
-light_specular = 0.0
-light_bake_mode = 0
-shadow_enabled = true
-shadow_bias = 0.0
-shadow_normal_bias = 2.0
-shadow_blur = 10.0
-omni_range = 16.0
-
 [node name="CustomLighting" type="Node3D" parent="." unique_id=1243888829]
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="CustomLighting" unique_id=1417575508]
@@ -169,22 +122,41 @@ shadow_transmittance_bias = 0.0
 shadow_blur = 10.0
 omni_range = 16.0
 
-[node name="DefaultLighting" type="Node3D" parent="." unique_id=1705337686]
+[node name="DefaultLighting" type="Node3D" parent="." unique_id=1123749249]
 visible = false
 
-[node name="OmniLight3D2" type="OmniLight3D" parent="DefaultLighting" unique_id=384209699]
+[node name="OmniLight3D2" type="OmniLight3D" parent="DefaultLighting" unique_id=1393374613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 3.5, -16)
+light_indirect_energy = 0.0
+light_specular = 0.0
+light_bake_mode = 0
+shadow_enabled = true
+omni_range = 16.0
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="DefaultLighting" unique_id=1398867872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+light_indirect_energy = 0.0
+light_specular = 0.0
+light_bake_mode = 0
+shadow_enabled = true
+omni_range = 16.0
+
+[node name="FunkyLighting" type="Node3D" parent="." unique_id=1705337686]
+visible = false
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="FunkyLighting" unique_id=384209699]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -20)
 visible = false
 shadow_enabled = true
 omni_range = 16.0
 
-[node name="OmniLight3D6" type="OmniLight3D" parent="DefaultLighting" unique_id=1618061407]
+[node name="OmniLight3D6" type="OmniLight3D" parent="FunkyLighting" unique_id=1618061407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 3.5, 0)
 visible = false
 shadow_enabled = true
 omni_range = 16.0
 
-[node name="OmniLight3D8" type="OmniLight3D" parent="DefaultLighting" unique_id=835493317]
+[node name="OmniLight3D8" type="OmniLight3D" parent="FunkyLighting" unique_id=835493317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 4.5, -8)
 light_energy = 0.25
 light_indirect_energy = 0.0
@@ -192,7 +164,7 @@ light_specular = 1.0
 shadow_enabled = true
 omni_range = 16.0
 
-[node name="OmniLight3D9" type="OmniLight3D" parent="DefaultLighting" unique_id=219383751]
+[node name="OmniLight3D9" type="OmniLight3D" parent="FunkyLighting" unique_id=219383751]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4, 10)
 light_energy = 0.2
 light_indirect_energy = 0.0
@@ -200,7 +172,7 @@ light_specular = 1.0
 shadow_enabled = true
 omni_range = 16.0
 
-[node name="OmniLight3D10" type="OmniLight3D" parent="DefaultLighting" unique_id=2014809459]
+[node name="OmniLight3D10" type="OmniLight3D" parent="FunkyLighting" unique_id=2014809459]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
 light_energy = 0.025
 light_indirect_energy = 0.0
@@ -208,7 +180,7 @@ light_specular = 1.0
 shadow_enabled = true
 omni_range = 16.0
 
-[node name="OmniLight3D11" type="OmniLight3D" parent="DefaultLighting" unique_id=1931823696]
+[node name="OmniLight3D11" type="OmniLight3D" parent="FunkyLighting" unique_id=1931823696]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 4, -16)
 light_energy = 0.025
 light_indirect_energy = 0.0
@@ -216,7 +188,7 @@ light_specular = 1.0
 shadow_enabled = true
 omni_range = 16.0
 
-[node name="SpotLight3D" type="SpotLight3D" parent="DefaultLighting" unique_id=1307659298]
+[node name="SpotLight3D" type="SpotLight3D" parent="FunkyLighting" unique_id=1307659298]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 10, 8, 10)
 light_color = Color(0.735357, 1, 0, 1)
 light_energy = 1.5
@@ -225,7 +197,7 @@ light_specular = 1.0
 shadow_bias = 0.1
 spot_range = 16.0
 
-[node name="OmniLight3D12" type="OmniLight3D" parent="DefaultLighting" unique_id=1778591267]
+[node name="OmniLight3D12" type="OmniLight3D" parent="FunkyLighting" unique_id=1778591267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 4, 26)
 light_energy = 0.2
 light_indirect_energy = 0.0
@@ -233,7 +205,7 @@ light_specular = 1.0
 shadow_enabled = true
 omni_range = 16.0
 
-[node name="SpotLight3D2" type="SpotLight3D" parent="DefaultLighting" unique_id=500678972]
+[node name="SpotLight3D2" type="SpotLight3D" parent="FunkyLighting" unique_id=500678972]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 26, 8, 26)
 light_color = Color(0, 1, 0.735357, 1)
 light_energy = 1.5
@@ -242,7 +214,7 @@ light_specular = 1.0
 shadow_bias = 0.1
 spot_range = 16.0
 
-[node name="OmniLight3D13" type="OmniLight3D" parent="DefaultLighting" unique_id=444321385]
+[node name="OmniLight3D13" type="OmniLight3D" parent="FunkyLighting" unique_id=444321385]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 4, 18)
 light_energy = 0.2
 light_indirect_energy = 0.0
@@ -250,7 +222,7 @@ light_specular = 1.0
 shadow_enabled = true
 omni_range = 16.0
 
-[node name="SpotLight3D3" type="SpotLight3D" parent="DefaultLighting" unique_id=664857994]
+[node name="SpotLight3D3" type="SpotLight3D" parent="FunkyLighting" unique_id=664857994]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 18, 8, 18)
 light_color = Color(0, 0.735357, 1, 1)
 light_energy = 1.5
@@ -259,7 +231,7 @@ light_specular = 1.0
 shadow_bias = 0.1
 spot_range = 16.0
 
-[node name="OmniLight3D3" type="OmniLight3D" parent="DefaultLighting" unique_id=1194904528]
+[node name="OmniLight3D3" type="OmniLight3D" parent="FunkyLighting" unique_id=1194904528]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.25, -17.75)
 light_color = Color(1, 0, 0.735357, 1)
 light_energy = 0.5
@@ -268,7 +240,7 @@ light_specular = 1.0
 shadow_enabled = true
 omni_range = 16.0
 
-[node name="OmniLight3D7" type="OmniLight3D" parent="DefaultLighting" unique_id=879367071]
+[node name="OmniLight3D7" type="OmniLight3D" parent="FunkyLighting" unique_id=879367071]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 3.75, 1.75)
 light_color = Color(0, 0.8808251, 0.7373294, 1)
 light_energy = 0.5

@@ -325,7 +325,7 @@ public abstract partial class Map : Node3D
 				float Sx = Origin.X + X * TilesSize + FoliageRng.RandfRange(0, TilesSize);
 				float Sz = Origin.Z + Y * TilesSize + FoliageRng.RandfRange(0, TilesSize);
 				
-				var Result = GameManager.Raycast(new Vector3(Sx, 256f, Sz), new Vector3(Sx, -256f, Sz));
+				var Result = GameManager.Raycast(new Vector3(Sx, 256f, Sz), new Vector3(Sx, -256f, Sz), (1 << 1 - 1));
 				
 				if (Result.DidHit)
 				{
@@ -394,7 +394,7 @@ public abstract partial class Map : Node3D
 				float Sx = ChunkOrigin.X + X * TilesSize + PropRng.RandfRange(0, TilesSize);
 				float Sz = ChunkOrigin.Z + Y * TilesSize + PropRng.RandfRange(0, TilesSize);
 
-				var Result = GameManager.Raycast(new Vector3(Sx, 256f, Sz), new Vector3(Sx, -256f, Sz));
+				var Result = GameManager.Raycast(new Vector3(Sx, 256f, Sz), new Vector3(Sx, -256f, Sz), (1 << 1 - 1));
 
 				if (Result.DidHit)
 				{

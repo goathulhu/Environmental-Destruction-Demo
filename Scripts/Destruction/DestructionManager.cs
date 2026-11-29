@@ -24,10 +24,6 @@ public partial class DestructionManager : Node
 	private bool HasQueuedDestructions = false;
 	private int CurrentDestructions = 0;
 	
-	private Debrisable[] DebrisableQueue = new Debrisable[512];
-	private bool HasQueuedDebrisables = false;
-	private int CurrentDebrisables = 0;
-	
 	private float CheckTimer = 0f;
 	
 	public override void _Ready()
@@ -39,7 +35,6 @@ public partial class DestructionManager : Node
 	
 	public override void _Process(double delta)
 	{
-		//if (HasQueuedDebrisables) CycleDebrisables();
 		if (HasQueuedCollapsables) CycleCollapsables();
 		if (HasQueuedDestructions) CycleDestructions();
 	}
@@ -140,33 +135,6 @@ public partial class DestructionManager : Node
 		HasQueuedCollapsables = false;
 	}
 	
-	// --------------------------------------------------
-	// debrisables
-	// --------------------------------------------------
-	public void QueueDebrisable(Debrisable Debr)
-	{
-		for (int I = 0; I < CurrentCollapsables; I++)
-		{
-			if (DebrisableQueue[I] == Debr) return;
-		}
-		
-		CurrentDebrisables += 1;
-		DebrisableQueue[CurrentDebrisables - 1] = Debr;
-		
-		HasQueuedDebrisables = true;
-	}
-	
-	private void CycleDebrisables()
-	{
-		for (int I = 0; I < CurrentDebrisables; I++)
-		{
-			DebrisableQueue[I].Tag();
-		}
-		
-		CurrentDebrisables = 0;
-		HasQueuedDebrisables = false;
-	}
-	
 	private (bool Success, PackedScene Scene) GetDestruction(string Type)
 	{
 		foreach (PackedScene Dest in Destructions)
@@ -179,7 +147,7 @@ public partial class DestructionManager : Node
 	{
 		Node[] Hits = new Node[0];
 		
-		var Result = GameManager.Spherecast(At, SphereSize);
+		var Result = GameManager.Spherecast(At, SphereSize, (1 << 1 - 1) | (1 << 4 - 1));
 		if (Result.DidHit)
 		{
 			foreach (Node Hit in Result.Colliders)

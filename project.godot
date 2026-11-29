@@ -40,6 +40,11 @@ project/assembly_name="EnvironmentalDestructionDemo"
 
 theme/custom_font="uid://mn2k1hm7pdr7"
 
+[layer_names]
+
+3d_physics/layer_1="Default"
+3d_physics/layer_2="Player"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

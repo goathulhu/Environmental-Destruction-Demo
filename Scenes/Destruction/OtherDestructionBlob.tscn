@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b05x51u73gr18"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_trhqc"]
-radial_segments = 5
-rings = 3
+radial_segments = 7
+rings = 5
 
 [node name="OtherDestructionBlob" type="CSGMesh3D" unique_id=705921612]
 cast_shadow = 0

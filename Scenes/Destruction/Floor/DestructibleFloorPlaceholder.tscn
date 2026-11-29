@@ -9,7 +9,7 @@
 [node name="DestructibleFloorPlaceholder" type="Node3D" unique_id=2141523424]
 script = ExtResource("1_t8ka0")
 SpawnDelay = 0.125
-Actual = ExtResource("2_3jlmo")
+Actuals = Array[PackedScene]([ExtResource("2_3jlmo")])
 
 [node name="Mesh1" type="MeshInstance3D" parent="." unique_id=1871716391]
 material_override = ExtResource("3_xt10h")
