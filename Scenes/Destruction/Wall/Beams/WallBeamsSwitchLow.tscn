@@ -23,6 +23,7 @@ mesh = ExtResource("3_v8cra")
 
 [node name="Beam1" type="RigidBody3D" parent="." unique_id=753711537 node_paths=PackedStringArray("StructureProbes", "VisualProbes")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, 0)
+collision_layer = 8
 collision_mask = 5
 can_sleep = false
 freeze = true
@@ -48,6 +49,7 @@ gizmo_extents = 0.5
 
 [node name="Beam2" type="RigidBody3D" parent="." unique_id=744617115 node_paths=PackedStringArray("StructureProbes", "VisualProbes")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+collision_layer = 8
 collision_mask = 5
 can_sleep = false
 freeze = true
@@ -73,6 +75,7 @@ gizmo_extents = 0.5
 
 [node name="Beam3" type="RigidBody3D" parent="." unique_id=1528349411 node_paths=PackedStringArray("StructureProbes", "VisualProbes")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+collision_layer = 8
 collision_mask = 5
 can_sleep = false
 freeze = true

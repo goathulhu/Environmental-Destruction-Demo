@@ -49,7 +49,7 @@ public partial class DemoShotgun : Weapon
 		
 		Override.ForcePlay("Shot");
 		
-		Player.RecoilImpulse(new Vector2(RecoilX, RecoilY));
+		//Player.RecoilImpulse(new Vector2(RecoilX, RecoilY));
 		//Viewmodel.Recoil(new Vector3(RNG.RandfRange(-0.015f, 0.015f), 0f, CurrentWeapon.RecoilImpulse.Length() * 0.025f), new Vector3(CurrentWeapon.RecoilImpulse.Y * 2.5f, CurrentWeapon.RecoilImpulse.X * -2.5f, CurrentWeapon.RecoilImpulse.X * -2.5f));
 		//Viewmodel.Recoil(new Vector3(0f, 0f, 0.125f), new Vector3(10f, -5f, -5f));
 	}

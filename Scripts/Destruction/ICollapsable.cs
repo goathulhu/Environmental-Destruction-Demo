@@ -3,5 +3,5 @@ using System;
 
 public interface ICollapsable
 {
-	void Tag();
+	void Tag(Vector3 At);
 }

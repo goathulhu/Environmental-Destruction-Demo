@@ -41,33 +41,6 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "meshes": {
-"Destruction_DestructableSurfaceDoorWall": {
-"generate/lightmap_uv": 0,
-"generate/lods": 0,
-"generate/shadow_meshes": 0,
-"lods/normal_merge_angle": 20.0,
-"save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Meshes/Destruction/DestructableSurfaceDoorWall.res",
-"save_to_file/path": "uid://dri1rf00p3tpg"
-},
-"Destruction_DestructableSurfaceFloor": {
-"generate/lightmap_uv": 0,
-"generate/lods": 0,
-"generate/shadow_meshes": 0,
-"lods/normal_merge_angle": 20.0,
-"save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Meshes/Destruction/DestructableSurfaceFloor.res",
-"save_to_file/path": "uid://df8tkn4d5x037"
-},
-"Destruction_DestructableSurfaceWall": {
-"generate/lightmap_uv": 0,
-"generate/lods": 0,
-"generate/shadow_meshes": 0,
-"lods/normal_merge_angle": 20.0,
-"save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Meshes/Destruction/DestructableSurfaceWall.res",
-"save_to_file/path": "uid://bg2nhpoj4shwa"
-},
 "Destruction_DestructionBlob": {
 "generate/lightmap_uv": 0,
 "generate/lods": 0,
@@ -76,6 +49,15 @@ _subresources={
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://Meshes/Destruction/DestructionBlob.res",
 "save_to_file/path": "uid://ch816xao5g35b"
+},
+"Destruction_DestructionBlobV2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/DestructionBlobV2.res",
+"save_to_file/path": "uid://cdcj7uvweivl7"
 },
 "Destruction_DoorWallBeamsSwitchFrame": {
 "generate/lightmap_uv": 0,
@@ -121,6 +103,33 @@ _subresources={
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://Meshes/Destruction/PreWallBeamsSwitch.res",
 "save_to_file/path": "uid://qphw033mtax"
+},
+"Destruction_SurfaceDoorWall": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/SurfaceDoorWall.res",
+"save_to_file/path": "uid://dri1rf00p3tpg"
+},
+"Destruction_SurfaceFloor": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/SurfaceFloor.res",
+"save_to_file/path": "uid://df8tkn4d5x037"
+},
+"Destruction_SurfaceWall": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/SurfaceWall.res",
+"save_to_file/path": "uid://bg2nhpoj4shwa"
 },
 "Destruction_WallBeamsBottomFrame": {
 "generate/lightmap_uv": 0,
@@ -193,6 +202,96 @@ _subresources={
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://Meshes/Destruction/WallBeamsTopMid.res",
 "save_to_file/path": "uid://b51d2lo6hrxwc"
+},
+"Destruction_WallDebris1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/WallDebris1.res",
+"save_to_file/path": "uid://bik7uk1ggu2kl"
+},
+"Destruction_WallDebris2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/WallDebris2.res",
+"save_to_file/path": "uid://s1xr7sjkh0ti"
+},
+"Destruction_WallDebris3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/WallDebris3.res",
+"save_to_file/path": "uid://cq2wvd4dh1gsl"
+},
+"Destruction_WallDebris4": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/WallDebris4.res",
+"save_to_file/path": "uid://dqbqjieo7dtah"
+},
+"Destruction_WallDebris5": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/WallDebris5.res",
+"save_to_file/path": "uid://bpd0l7ab2w2np"
+},
+"Destruction_WallDebris6": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/WallDebris6.res",
+"save_to_file/path": "uid://paegmy2q23pm"
+},
+"Destruction_WallDebris7": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/WallDebris7.res",
+"save_to_file/path": "uid://dofjpp6x32lft"
+},
+"Destruction_WallDebris8": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/WallDebris8.res",
+"save_to_file/path": "uid://8kjf1ahj7tk6"
+},
+"Destruction_WallDebris9": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/WallDebris9.res",
+"save_to_file/path": "uid://dtuek2ulwfjxg"
+},
+"Destruction_WallDebrisBase": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/WallDebrisBase.res",
+"save_to_file/path": "uid://b2545dyatiqyx"
 }
 }
 }

@@ -58,12 +58,17 @@ public partial class Destructible : CsgMesh3D
 					NewThing.GlobalRotation = Thing.GlobalRotation;
 					NewThing.Scale = Thing.Scale;
 					
-					if (NewThing is CollapsableGroup)
+					switch (NewThing)
 					{
-						if (((CollapsableGroup)NewThing).Collapsables != null)
-							GameManager.DestructionManager.QueueCollapsable(((CollapsableGroup)NewThing).Collapsables);
-						if (((CollapsableGroup)NewThing).PhysicsCollapsables != null)
-							GameManager.DestructionManager.QueueCollapsable(((CollapsableGroup)NewThing).PhysicsCollapsables);
+						case CollapsableGroup NewCollapsableGroup :
+							NewCollapsableGroup.Init(At);
+							break;
+						/*case CollapsableGroup NewCollapsableGroup :
+							if (NewCollapsableGroup.Collapsables != null)
+								GameManager.DestructionManager.QueueCollapsable(NewCollapsableGroup.Collapsables);
+							if (NewCollapsableGroup.PhysicsCollapsables != null)
+								GameManager.DestructionManager.QueueCollapsable(NewCollapsableGroup.PhysicsCollapsables);
+							break;*/
 					}
 				}
 				

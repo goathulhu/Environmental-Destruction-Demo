@@ -41,6 +41,9 @@ public partial class GameManager : Node3D
 	[ExportCategory("PhysicsCasts")]
 	[Export] RayCast3D Ray;
 	[Export] ShapeCast3D Sphere;
+	
+	[ExportCategory("GDShaderBridge")]
+	[Export] Node GDSB;
 
 	// noise
 	private FastNoiseLite NoisePerlin = new FastNoiseLite();
@@ -141,11 +144,6 @@ public partial class GameManager : Node3D
 	
 	public int SampleWallNoise(Vector3 Position, int Count)
 	{
-		//if ((Mathf.Round((Position.X + 0.4f) * 1.25f + 0.1f) + Mathf.Round((Position.Y + 0.4f) * 1.25f + 0.1f)) % 2 == 0) return 0;
-		//else return 1;
-		//return Mathf.FloorToInt(NoiseWall.GetNoise2D(Mathf.Round((Position.X + 0.4f) * 2.5f), Mathf.Round((Position.Z + 0.4f) * 2.5f)) * 1.5f + 1.5f);
-		//if (NoiseWall.GetNoise2D(Position.X, Position.Z) > 0f) return 0;
-		//else return 1;
 		return Mathf.FloorToInt(NoiseWall.GetNoise2D(Mathf.Round(Position.X * 8f), Mathf.Round(Position.Z * 8f)) * (Count * 0.5f) + (Count * 0.5f));
 	}
 	
@@ -153,4 +151,19 @@ public partial class GameManager : Node3D
 	{
 		return NoiseWall.GetNoise2D(Mathf.Round((Position.X + 0.4f) * 2.5f), Mathf.Round((Position.Z + 0.4f) * 2.5f)) * 1.5f + 1.5f;
 	}
+	
+	public void SetMaterialValue(GeometryInstance3D Subject, string Name, bool Value) => 
+		GDSB.Call("SetBoolValue", Subject, Name, Value);
+	public void SetMaterialValue(GeometryInstance3D Subject, string Name, int Value) => 
+		GDSB.Call("SetIntValue", Subject, Name, Value);
+	public void SetMaterialValue(GeometryInstance3D Subject, string Name, float Value) => 
+		GDSB.Call("SetFloatValue", Subject, Name, Value);
+	public void SetMaterialValue(GeometryInstance3D Subject, string Name, Vector2 Value) => 
+		GDSB.Call("SetVector2Value", Subject, Name, Value);
+	public void SetMaterialValue(GeometryInstance3D Subject, string Name, Vector3 Value) => 
+		GDSB.Call("SetVector3Value", Subject, Name, Value);
+	public void SetMaterialValue(GeometryInstance3D Subject, string Name, Vector4 Value) => 
+		GDSB.Call("SetVector4Value", Subject, Name, Value);
+	public void SetMaterialValue(GeometryInstance3D Subject, string Name, ImageTexture Value) => 
+		GDSB.Call("SetImageTextureValue", Subject, Name, Value);
 }

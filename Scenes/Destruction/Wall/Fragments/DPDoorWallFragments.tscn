@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dngwwyorxedv5"]
+
+[ext_resource type="Script" uid="uid://d1evtwybbaj5j" path="res://Scripts/Destruction/DPBasic.cs" id="1_bhq5b"]
+[ext_resource type="PackedScene" uid="uid://ctuk34w0o5smr" path="res://Scenes/Destruction/Wall/Fragments/DoorWallFragments.tscn" id="2_bhq5b"]
+
+[node name="DPDoorWallFragments" type="Node3D" unique_id=1253961300]
+script = ExtResource("1_bhq5b")
+Prefab = ExtResource("2_bhq5b")

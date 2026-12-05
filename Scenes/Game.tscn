@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://qli55vtb1iau" path="res://Scripts/GameManager.cs" id="1_kldst"]
 [ext_resource type="Shader" uid="uid://c0rc4sgbb24ec" path="res://test/ColorFilter.gdshader" id="1_raj38"]
 [ext_resource type="Script" uid="uid://d1ndyjixdxmi7" path="res://Scripts/InputManager.cs" id="2_b2bpf"]
+[ext_resource type="Script" uid="uid://cgd66mbhqlg76" path="res://Scripts/Misc/GDShaderBridge.gd" id="3_8e0uq"]
 [ext_resource type="Script" uid="uid://bo6kflv3e4i45" path="res://Scripts/Hud.cs" id="4_3so38"]
 [ext_resource type="FontFile" uid="uid://mn2k1hm7pdr7" path="res://SourceCodePro-Bold.ttf" id="4_71axn"]
 [ext_resource type="Script" uid="uid://ei0siodgdv8v" path="res://Scripts/ProjectileManager.cs" id="4_fgofq"]
@@ -129,6 +130,8 @@ shader_parameter/textureimg = ExtResource("15_raj38")
 shader_parameter/texturebg = ExtResource("15_raj38")
 shader_parameter/color = Color(0, 0.78431374, 0.39215687, 1)
 shader_parameter/offset = 0.0
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_2wi6t"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7lihs"]
 radius = 0.3
@@ -788,6 +791,9 @@ expand_mode = 1
 [node name="InputManager" type="Node" parent="." unique_id=1961793797]
 script = ExtResource("2_b2bpf")
 
+[node name="GDShaderBridge" type="Node" parent="." unique_id=650138831]
+script = ExtResource("3_8e0uq")
+
 [node name="GameManager" type="Node3D" parent="." unique_id=1643953742 node_paths=PackedStringArray("FpsLabel", "Ray", "Sphere")]
 script = ExtResource("1_kldst")
 FpsLabel = NodePath("FPSLabel")
@@ -868,7 +874,6 @@ DestructionDebrisPrefab = SubResource("PackedScene_8e0uq")
 script = ExtResource("4_3so38")
 
 [node name="Control" type="Control" parent="Hud" unique_id=1606638838]
-visible = false
 z_index = 999
 layout_mode = 3
 anchors_preset = 15
@@ -918,6 +923,34 @@ region_rect = Rect2(0, 0, 1191, 175)
 patch_margin_left = 397
 patch_margin_right = 397
 axis_stretch_horizontal = 1
+
+[node name="Control" type="Control" parent="Hud/Control" unique_id=253309179]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Hud/Control/Control" unique_id=792652396]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.7853982
+scale = Vector2(0.125, 0.125)
+pivot_offset = Vector2(20, 20)
+texture = SubResource("PlaceholderTexture2D_2wi6t")
 
 [node name="Node" type="Node" parent="." unique_id=1512853037]
 script = ExtResource("16_lbihj")

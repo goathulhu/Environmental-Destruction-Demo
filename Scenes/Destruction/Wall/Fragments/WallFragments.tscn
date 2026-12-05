@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://tqhvc7dvtv1u"]
+
+[ext_resource type="Script" uid="uid://3e6kmqs5tau4" path="res://Scripts/Destruction/WallFragmentCollapsableGroup.cs" id="1_p6vrf"]
+[ext_resource type="PackedScene" uid="uid://d37nvvg6y4v6r" path="res://Scenes/Destruction/Wall/Fragments/WallFragment1.tscn" id="2_goqt3"]
+[ext_resource type="PackedScene" uid="uid://bvmoyiktgtuh3" path="res://Scenes/Destruction/Wall/Fragments/WallFragment2.tscn" id="3_7w1ka"]
+[ext_resource type="PackedScene" uid="uid://bsip2nktk82tn" path="res://Scenes/Destruction/Wall/Fragments/WallFragment3.tscn" id="4_yjni7"]
+[ext_resource type="PackedScene" uid="uid://byba7avub6thv" path="res://Scenes/Destruction/Wall/Fragments/WallFragment4.tscn" id="5_qpqbf"]
+[ext_resource type="PackedScene" uid="uid://w58pdusvetnn" path="res://Scenes/Destruction/Wall/Fragments/WallFragment5.tscn" id="6_8hol2"]
+[ext_resource type="PackedScene" uid="uid://3exhpb0vbjhi" path="res://Scenes/Destruction/Wall/Fragments/WallFragment6.tscn" id="7_yftiv"]
+[ext_resource type="PackedScene" uid="uid://kb0ja7v1braf" path="res://Scenes/Destruction/Wall/Fragments/WallFragment7.tscn" id="8_5qohi"]
+[ext_resource type="PackedScene" uid="uid://bdfg1mlq3jlw3" path="res://Scenes/Destruction/Wall/Fragments/WallFragment8.tscn" id="9_oo881"]
+[ext_resource type="PackedScene" uid="uid://dwi3kr7qmce8g" path="res://Scenes/Destruction/Wall/Fragments/WallFragment9.tscn" id="10_1kqni"]
+
+[node name="WallFragments" type="Node3D" unique_id=2132350703 node_paths=PackedStringArray("Spots", "Collapsables", "PhysicsCollapsables")]
+script = ExtResource("1_p6vrf")
+Spots = [NodePath("Spot1"), NodePath("Spot2"), NodePath("Spot3"), NodePath("Spot4"), NodePath("Spot5"), NodePath("Spot6"), NodePath("Spot7"), NodePath("Spot8"), NodePath("Spot9")]
+Prefabs = Array[PackedScene]([ExtResource("2_goqt3"), ExtResource("3_7w1ka"), ExtResource("4_yjni7"), ExtResource("5_qpqbf"), ExtResource("6_8hol2"), ExtResource("7_yftiv"), ExtResource("8_5qohi"), ExtResource("9_oo881"), ExtResource("10_1kqni")])
+RandomOffset = 0.125
+RandomOffsetMask = Vector3(1, 1, 0)
+DoOverrideInstaKillDistance = true
+OverrideInstaKillDistance = 0.4
+Collapsables = []
+PhysicsCollapsables = []
+
+[node name="Spot1" type="Marker3D" parent="." unique_id=719097993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.333, 1.333, 0)
+
+[node name="Spot2" type="Marker3D" parent="." unique_id=2142251601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.333, 0)
+
+[node name="Spot3" type="Marker3D" parent="." unique_id=1540812415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.333, 1.333, 0)
+
+[node name="Spot4" type="Marker3D" parent="." unique_id=683938145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.333, 0, 0)
+
+[node name="Spot5" type="Marker3D" parent="." unique_id=1120026970]
+
+[node name="Spot6" type="Marker3D" parent="." unique_id=1251854164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.333, 0, 0)
+
+[node name="Spot7" type="Marker3D" parent="." unique_id=1479415312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.333, -1.333, 0)
+
+[node name="Spot8" type="Marker3D" parent="." unique_id=713657224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.333, 0)
+
+[node name="Spot9" type="Marker3D" parent="." unique_id=1430786242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.333, -1.333, 0)

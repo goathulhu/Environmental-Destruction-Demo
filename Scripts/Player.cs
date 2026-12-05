@@ -256,7 +256,7 @@ public partial class Player : Node3D
 		DeltaRecoil = LastRecoil - CurrentRecoil;
 		LastRecoil = CurrentRecoil;
 		
-		CurrentRecoil = CurrentRecoil.Lerp(TargetRecoil, DeltaTime * 12f);
+		CurrentRecoil = CurrentRecoil.Lerp(TargetRecoil, DeltaTime * 32f);
 		
 		CamRotX.Rotation += new Vector3(Mathf.DegToRad(-DeltaRecoil.Y), 0f, 0f);
 		CamRotY.Rotation += new Vector3(0f, Mathf.DegToRad(DeltaRecoil.X), 0f);

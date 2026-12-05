@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://b05x51u73gr18"]
 
-[sub_resource type="SphereMesh" id="SphereMesh_trhqc"]
-radial_segments = 7
-rings = 5
+[sub_resource type="SphereMesh" id="SphereMesh_f5tw1"]
+radius = 0.55
+height = 1.1
+radial_segments = 6
+rings = 4
 
 [node name="OtherDestructionBlob" type="CSGMesh3D" unique_id=705921612]
 cast_shadow = 0
 operation = 2
 calculate_tangents = false
-mesh = SubResource("SphereMesh_trhqc")
+mesh = SubResource("SphereMesh_f5tw1")

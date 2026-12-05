@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bal5xaydadjni" path="res://Scripts/Placeholder.cs" id="1_0kq10"]
 [ext_resource type="PackedScene" uid="uid://vavaplfaxb5i" path="res://Scenes/Destruction/Wall/DestructibleWall.tscn" id="2_ubjse"]
 [ext_resource type="Material" uid="uid://l8f05ym68v5w" path="res://Materials/Placeholder.tres" id="3_1gbus"]
-[ext_resource type="ArrayMesh" uid="uid://bg2nhpoj4shwa" path="res://Meshes/Destruction/DestructableSurfaceWall.res" id="4_ubjse"]
+[ext_resource type="ArrayMesh" uid="uid://bg2nhpoj4shwa" path="res://Meshes/Destruction/SurfaceWall.res" id="4_ubjse"]
 [ext_resource type="ArrayMesh" uid="uid://qphw033mtax" path="res://Meshes/Destruction/PreWallBeamsSwitch.res" id="5_ubjse"]
 [ext_resource type="ArrayMesh" uid="uid://bl5qmu1j5xlbv" path="res://Meshes/Destruction/WallBeamsSwitchFrame.res" id="6_1qsll"]
 

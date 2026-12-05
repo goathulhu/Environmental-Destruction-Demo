@@ -11,14 +11,10 @@ public partial class DestructionManager : Node
 	
 	[Export] public PackedScene DestructionDebrisPrefab;
 	
-	private ICollapsable[] CollapsableQueue = new ICollapsable[512];
+	private (ICollapsable Coll, Vector3 At)[] CollapsableQueue = new (ICollapsable Coll, Vector3 At)[512];
 	//private Collapsable[] CollapsableQueue = new Collapsable[64];
 	private bool HasQueuedCollapsables = false;
 	private int CurrentCollapsables = 0;
-	
-	private PhysicsCollapsable[] PhysicsCollapsableQueue = new PhysicsCollapsable[512];
-	private bool HasQueuedPhysicsCollapsables = false;
-	private int CurrentPhysicsCollapsables = 0;
 	
 	private (Vector3 At, string Type, float ScaleMult)[] DestructibleQueue = new (Vector3 At, string Type, float ScaleMult)[512];
 	private bool HasQueuedDestructions = false;
@@ -78,7 +74,7 @@ public partial class DestructionManager : Node
 				foreach (Node Hit in Hits)
 				{
 					if (Hit is Destructible) ((Destructible)Hit).New(QueDest.At, Orientation, Dest.Scene, QueDest.ScaleMult);
-					else if (Hit is ICollapsable) QueueCollapsable((ICollapsable)Hit);
+					else if (Hit is ICollapsable) QueueCollapsable((ICollapsable)Hit, QueDest.At);
 				}
 			}
 		}
@@ -90,7 +86,7 @@ public partial class DestructionManager : Node
 	// --------------------------------------------------
 	// collapsables
 	// --------------------------------------------------
-	public void QueueCollapsable(ICollapsable[] Colls)
+	public void QueueCollapsable(ICollapsable[] Colls, Vector3 At)
 	{
 		foreach (ICollapsable Coll in Colls)
 		{
@@ -98,28 +94,28 @@ public partial class DestructionManager : Node
 			
 			for (int I = 0; I < CurrentCollapsables; I++)
 			{
-				if (CollapsableQueue[I] == Coll) NotFound = false;
+				if (CollapsableQueue[I].Coll == Coll) NotFound = false;
 			}
 			
 			if (NotFound)
 			{
 				CurrentCollapsables += 1;
-				CollapsableQueue[CurrentCollapsables - 1] = Coll;
+				CollapsableQueue[CurrentCollapsables - 1] = (Coll, At);
 			}
 		}
 		
 		HasQueuedCollapsables = true;
 	}
 	
-	public void QueueCollapsable(ICollapsable Coll)
+	public void QueueCollapsable(ICollapsable Coll, Vector3 At)
 	{
 		for (int I = 0; I < CurrentCollapsables; I++)
 		{
-			if (CollapsableQueue[I] == Coll) return;
+			if (CollapsableQueue[I].Coll == Coll) return;
 		}
 		
 		CurrentCollapsables += 1;
-		CollapsableQueue[CurrentCollapsables - 1] = Coll;
+		CollapsableQueue[CurrentCollapsables - 1] = (Coll, At);
 		
 		HasQueuedCollapsables = true;
 	}
@@ -128,7 +124,7 @@ public partial class DestructionManager : Node
 	{
 		for (int I = 0; I < CurrentCollapsables; I++)
 		{
-			CollapsableQueue[I].Tag();
+			CollapsableQueue[I].Coll.Tag(CollapsableQueue[I].At);
 		}
 		
 		CurrentCollapsables = 0;
@@ -148,13 +144,12 @@ public partial class DestructionManager : Node
 		Node[] Hits = new Node[0];
 		
 		var Result = GameManager.Spherecast(At, SphereSize, (1 << 1 - 1) | (1 << 4 - 1));
-		if (Result.DidHit)
+		if (!Result.DidHit) return Hits;
+		
+		foreach (Node Hit in Result.Colliders)
 		{
-			foreach (Node Hit in Result.Colliders)
-			{
-				Array.Resize(ref Hits, Hits.Length + 1);
-				Hits[Hits.Length - 1] = Hit;
-			}
+			Array.Resize(ref Hits, Hits.Length + 1);
+			Hits[Hits.Length - 1] = Hit;
 		}
 		
 		return Hits;
