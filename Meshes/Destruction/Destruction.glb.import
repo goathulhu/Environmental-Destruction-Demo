@@ -122,6 +122,15 @@ _subresources={
 "save_to_file/fallback_path": "res://Meshes/Destruction/SurfaceFloor.res",
 "save_to_file/path": "uid://df8tkn4d5x037"
 },
+"Destruction_SurfaceFloorInside": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/SurfaceFloorInside.res",
+"save_to_file/path": "uid://cndy7lj5a4bsa"
+},
 "Destruction_SurfaceWall": {
 "generate/lightmap_uv": 0,
 "generate/lods": 0,

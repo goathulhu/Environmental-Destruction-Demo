@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 
 public partial class DestructionManager : Node
 {
@@ -7,9 +8,7 @@ public partial class DestructionManager : Node
 	Console Console;
 	ProjectileManager ProjectileManager;
 	
-	[Export] PackedScene[] Destructions;
-	
-	[Export] public PackedScene DestructionDebrisPrefab;
+	Dictionary<string, ArrayMesh> Destructions = new();
 	
 	private (ICollapsable Coll, Vector3 At)[] CollapsableQueue = new (ICollapsable Coll, Vector3 At)[512];
 	//private Collapsable[] CollapsableQueue = new Collapsable[64];
@@ -20,13 +19,22 @@ public partial class DestructionManager : Node
 	private bool HasQueuedDestructions = false;
 	private int CurrentDestructions = 0;
 	
-	private float CheckTimer = 0f;
+	[Export] private Node3D Get;
 	
 	public override void _Ready()
 	{
 		GameManager = (GameManager)GetTree().Root.FindChild("GameManager", true, false);
 		Console = (Console)GetTree().Root.FindChild("Console", true, false);
 		ProjectileManager = (ProjectileManager)GetTree().Root.FindChild("ProjectileManager", true, false);
+		
+		foreach (Node Child in GetChildren())
+		{
+			if (Child is MeshInstance3D)
+			{
+				Destructions.Add(((MeshInstance3D)Child).Name, (ArrayMesh)((MeshInstance3D)Child).Mesh);
+				Child.QueueFree();
+			}
+		}
 	}
 	
 	public override void _Process(double delta)
@@ -62,8 +70,7 @@ public partial class DestructionManager : Node
 		for (int I = 0; I < CurrentDestructions; I++)
 		{
 			(Vector3 At, string Type, float ScaleMult) QueDest = DestructibleQueue[I];
-			(bool Success, PackedScene Scene) Dest = GetDestruction(QueDest.Type);
-			if (Dest.Success)
+			if (Destructions.TryGetValue(QueDest.Type, out ArrayMesh DestMesh))
 			{
 				Vector3 Orientation = new Vector3(
 					Mathf.DegToRad(GameManager.Rng.RandfRange(0f, 360f)), 
@@ -73,8 +80,20 @@ public partial class DestructionManager : Node
 				Node[] Hits = GrabDest(QueDest.At, 2f);
 				foreach (Node Hit in Hits)
 				{
-					if (Hit is Destructible) ((Destructible)Hit).New(QueDest.At, Orientation, Dest.Scene, QueDest.ScaleMult);
-					else if (Hit is ICollapsable) QueueCollapsable((ICollapsable)Hit, QueDest.At);
+					switch (Hit)
+					{
+						case Destructible NewDestructible :
+							Get.GlobalPosition = QueDest.At;
+							Get.GlobalRotation = Orientation;
+							Get.Scale = Vector3.One * NewDestructible.DestScalMult * QueDest.ScaleMult;
+							NewDestructible.Mesh.Mesh = MeshOp.Difference((ArrayMesh)NewDestructible.Mesh.Mesh, DestMesh, NewDestructible.Mesh.GlobalTransform, Get.GlobalTransform);
+							NewDestructible.Collider.Shape = NewDestructible.Mesh.Mesh.CreateTrimeshShape();
+							if (!NewDestructible.Init) NewDestructible.Initiate(QueDest.At);
+							break;
+						case ICollapsable NewICollapsable :
+							QueueCollapsable((ICollapsable)Hit, QueDest.At);
+							break;
+					}
 				}
 			}
 		}
@@ -129,14 +148,6 @@ public partial class DestructionManager : Node
 		
 		CurrentCollapsables = 0;
 		HasQueuedCollapsables = false;
-	}
-	
-	private (bool Success, PackedScene Scene) GetDestruction(string Type)
-	{
-		foreach (PackedScene Dest in Destructions)
-			if (Dest.GetState().GetNodeName(0) == Type) return (true, Dest);
-		
-		return (false, null);
 	}
 	
 	private Node[] GrabDest(Vector3 At, float SphereSize)

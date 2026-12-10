@@ -3975,6 +3975,7 @@ Firerate = 1.4
 BurstFirerate = 0.0
 ReloadDuration = 0.0
 AmmoMax = 999
+RecoilX = 1.5
 RecoilY = 15.0
 Id = "DemoShotgun"
 

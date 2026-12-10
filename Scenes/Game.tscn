@@ -3,27 +3,26 @@
 [ext_resource type="Script" uid="uid://qli55vtb1iau" path="res://Scripts/GameManager.cs" id="1_kldst"]
 [ext_resource type="Shader" uid="uid://c0rc4sgbb24ec" path="res://test/ColorFilter.gdshader" id="1_raj38"]
 [ext_resource type="Script" uid="uid://d1ndyjixdxmi7" path="res://Scripts/InputManager.cs" id="2_b2bpf"]
+[ext_resource type="Shader" uid="uid://b5fhndaas3l33" path="res://test/Panini.gdshader" id="2_raj38"]
 [ext_resource type="Script" uid="uid://cgd66mbhqlg76" path="res://Scripts/Misc/GDShaderBridge.gd" id="3_8e0uq"]
 [ext_resource type="Script" uid="uid://bo6kflv3e4i45" path="res://Scripts/Hud.cs" id="4_3so38"]
 [ext_resource type="FontFile" uid="uid://mn2k1hm7pdr7" path="res://SourceCodePro-Bold.ttf" id="4_71axn"]
 [ext_resource type="Script" uid="uid://ei0siodgdv8v" path="res://Scripts/ProjectileManager.cs" id="4_fgofq"]
-[ext_resource type="Script" uid="uid://bdusgovkq7fel" path="res://Scripts/Destruction/DestructionManager.cs" id="5_2irst"]
 [ext_resource type="PackedScene" uid="uid://bt8cd6k18cdtm" path="res://Scenes/Console.tscn" id="5_8e0uq"]
 [ext_resource type="Script" uid="uid://brveo5geg5ii2" path="res://Scripts/Player.cs" id="5_b2bpf"]
 [ext_resource type="PackedScene" uid="uid://co3bi2lwtmj1" path="res://Scenes/Projectile.tscn" id="8_3cx6b"]
-[ext_resource type="PackedScene" uid="uid://cu6qhyjnbaa04" path="res://Scenes/Destruction/DestructionBlob.tscn" id="8_4q8tf"]
-[ext_resource type="PackedScene" uid="uid://b05x51u73gr18" path="res://Scenes/Destruction/OtherDestructionBlob.tscn" id="9_8r6kd"]
+[ext_resource type="PackedScene" uid="uid://j7pv4whu6c8j" path="res://Scenes/Destruction/DestructionManager.tscn" id="9_lbihj"]
 [ext_resource type="Shader" uid="uid://pi5x1413ak62" path="res://Materials/InventoryItem.gdshader" id="11_tfod6"]
 [ext_resource type="Script" uid="uid://m7ni2ynnbket" path="res://Scripts/Viewmodel/Viewmodel.cs" id="13_4q8tf"]
 [ext_resource type="Script" uid="uid://vcun4valwhi4" path="res://Scripts/Viewmodel/ViewmodelArms.cs" id="14_8r6kd"]
 [ext_resource type="Texture2D" uid="uid://ppgqg6m7g7fy" path="res://Materials/shotguninventoryimage2sliced.png" id="15_raj38"]
 [ext_resource type="Script" uid="uid://c1rr0320qo4qv" path="res://Scripts/Misc/SubViewportInput.gd" id="16_lbihj"]
 [ext_resource type="PackedScene" uid="uid://bs8jxnwiwdv7v" path="res://Scenes/Items/DemoShotgun.tscn" id="20_raj38"]
-[ext_resource type="PackedScene" uid="uid://cxj302nxplmnf" path="res://Scenes/DummyMap1.tscn" id="20_tfod6"]
 [ext_resource type="Script" uid="uid://c7s6drp57y8ax" path="res://Scripts/Fullbody.cs" id="21_8e0uq"]
 [ext_resource type="PackedScene" uid="uid://bdnvqtmedq1r8" path="res://Scenes/BaseOverride.tscn" id="21_lbihj"]
 [ext_resource type="Script" uid="uid://h8glftfkqpx1" path="res://Scripts/Legs.cs" id="21_raj38"]
 [ext_resource type="Material" uid="uid://ckvcofm47mx8b" path="res://Materials/VM_Arms.tres" id="23_i0vto"]
+[ext_resource type="PackedScene" uid="uid://blk8xv6tdlxuv" path="res://Scenes/DummyMap2.tscn" id="23_lbihj"]
 [ext_resource type="Material" uid="uid://dticx6vj1kglt" path="res://Materials/Legs.tres" id="24_8e0uq"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_3jf1l"]
@@ -39,90 +38,19 @@ shader_parameter/screen_texture = SubResource("ViewportTexture_3jf1l")
 [sub_resource type="ViewportTexture" id="ViewportTexture_3f7vm"]
 viewport_path = NodePath("Node/Viewport")
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_raj38"]
+viewport_path = NodePath("Node/Viewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_raj38"]
+resource_local_to_scene = true
+shader = ExtResource("2_raj38")
+shader_parameter/screen_texture = SubResource("ViewportTexture_raj38")
+shader_parameter/strength = 0.2000000095
+shader_parameter/zoom = 1.1740000525051202
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_i0vto"]
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_71axn"]
-
-[sub_resource type="CSharpScript" id="CSharpScript_raj38"]
-script/source = "using Godot;
-using System;
-
-public partial class Debrisable : Node3D
-{
-	bool Did = false;
-	bool DidFull = false;
-	Vector3 Origin = Vector3.Zero;
-	public Destructible Momma;
-	
-	public void SMS(Destructible NewMomma)
-	{
-		Momma = NewMomma;
-		
-		this.Reparent(Momma.GetParent());
-		//Momma.GameManager.DestructionManager.QueueDebrisable(this);
-	}
-	
-	public void Tag()
-	{
-		
-	}
-	
-	//public async void Tag()
-	public override void _Process(double delta)
-	{
-		//await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-		if (!Did) { Did = true; return; }
-		if (!DidFull) { DidFull = true; return; }
-		
-		Origin = Position;
-		
-		Position = Origin + Momma.DebrisDirection.Normalized() * Momma.DebrisDepth;
-		Loop();
-		
-		Position = Origin + Momma.DebrisDirection.Normalized() * -Momma.DebrisDepth;
-		Loop();
-		
-		Position = Origin;
-		//this.Reparent(Momma.GetParent());
-		//DidFull = true;
-		QueueFree();
-	}
-	
-	private void Loop()
-	{
-		for (int I = 0; I < Momma.DebrisCount; I++)
-		{
-			Vector3 Goal = (GlobalBasis.X * Momma.GameManager.Rng.RandfRange(-1f, 1f) + 
-				GlobalBasis.Y * Momma.GameManager.Rng.RandfRange(-1f, 1f)).Normalized() * 2f;
-			var Result = Momma.GameManager.Raycast(GlobalPosition, GlobalPosition + Goal);
-			if (Result.DidHit && Result.Collider == Momma)
-			{
-				Node3D Debris;
-				if (Momma.DebrisPrefabs.Length > 1)
-					Debris = (Node3D)Momma.DebrisPrefabs[Momma.GameManager.Rng.RandiRange(0, Momma.DebrisPrefabs.Length - 1)].Instantiate();
-				else
-					Debris = (Node3D)Momma.DebrisPrefabs[0].Instantiate();
-				Momma.GetParent().AddChild(Debris);
-				Debris.GlobalPosition = Result.Position;
-				Debris.LookAt(GlobalPosition, Debris.GlobalPosition - GlobalBasis.Z);
-			}
-		}
-	}
-}
-"
-
-[sub_resource type="PackedScene" id="PackedScene_8e0uq"]
-_bundled = {
-"conn_count": 0,
-"conns": PackedInt32Array(),
-"editable_instances": [],
-"id_paths": [],
-"names": PackedStringArray("DDD", "script", "Node3D"),
-"node_count": 1,
-"node_ids": PackedInt32Array(1130307622),
-"node_paths": [],
-"nodes": PackedInt32Array(-1, -1, 2, 0, -1, 1, 1, 0, 0),
-"variants": [SubResource("CSharpScript_raj38")],
-"version": 3
-}
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8e0uq"]
 shader = ExtResource("11_tfod6")
@@ -759,17 +687,23 @@ _data = {
 }
 
 [sub_resource type="Environment" id="Environment_fgofq"]
-background_mode = 1
 background_energy_multiplier = 0.0
 ambient_light_source = 1
 ambient_light_color = Color(1, 1, 1, 1)
-ambient_light_energy = 0.01
+ambient_light_energy = 0.5
 reflected_light_source = 1
 tonemap_mode = 2
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.1
+volumetric_fog_albedo = Color(0.61222285, 0.61222285, 0.61222285, 1)
+volumetric_fog_emission_energy = 0.0
+volumetric_fog_gi_inject = 0.0
+volumetric_fog_anisotropy = 0.0
+volumetric_fog_temporal_reprojection_amount = 0.99
 
 [node name="Game" type="Node3D" unique_id=1528719548]
 
-[node name="Screen" type="TextureRect" parent="." unique_id=1301500746]
+[node name="Screen1" type="TextureRect" parent="." unique_id=1301500746]
 visible = false
 material = SubResource("ShaderMaterial_lbihj")
 anchors_preset = 15
@@ -780,12 +714,23 @@ grow_vertical = 2
 texture = SubResource("PlaceholderTexture2D_7etct")
 
 [node name="Screen2" type="TextureRect" parent="." unique_id=1506994553]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("ViewportTexture_3f7vm")
+expand_mode = 1
+
+[node name="Screen3" type="TextureRect" parent="." unique_id=268288627]
+material = SubResource("ShaderMaterial_raj38")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("PlaceholderTexture2D_i0vto")
 expand_mode = 1
 
 [node name="InputManager" type="Node" parent="." unique_id=1961793797]
@@ -801,6 +746,7 @@ Ray = NodePath("Ray")
 Sphere = NodePath("Sphere")
 
 [node name="FPSLabel" type="RichTextLabel" parent="GameManager" unique_id=219577247]
+visible = false
 offset_left = 16.0
 offset_top = 16.0
 offset_right = 1040.0
@@ -824,6 +770,7 @@ scroll_following = true
 autowrap_mode = 0
 
 [node name="VersionLabel" type="RichTextLabel" parent="GameManager" unique_id=679126546]
+visible = false
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -865,10 +812,7 @@ target_position = Vector3(0, 0, 0)
 script = ExtResource("4_fgofq")
 ProjectilePrefab = ExtResource("8_3cx6b")
 
-[node name="DestructionManager" type="Node" parent="." unique_id=578840477]
-script = ExtResource("5_2irst")
-Destructions = Array[PackedScene]([ExtResource("8_4q8tf"), ExtResource("9_8r6kd")])
-DestructionDebrisPrefab = SubResource("PackedScene_8e0uq")
+[node name="DestructionManager" parent="." unique_id=1392751430 instance=ExtResource("9_lbihj")]
 
 [node name="Hud" type="Node" parent="." unique_id=2115804917]
 script = ExtResource("4_3so38")
@@ -884,6 +828,7 @@ grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="Inventory" type="Control" parent="Hud/Control" unique_id=773294149]
+visible = false
 custom_maximum_size = Vector2(0, 0)
 layout_mode = 1
 anchors_preset = 6
@@ -924,7 +869,8 @@ patch_margin_left = 397
 patch_margin_right = 397
 axis_stretch_horizontal = 1
 
-[node name="Control" type="Control" parent="Hud/Control" unique_id=253309179]
+[node name="Crosshair" type="Control" parent="Hud/Control" unique_id=253309179]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -934,7 +880,7 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureRect" type="TextureRect" parent="Hud/Control/Control" unique_id=792652396]
+[node name="TextureRect" type="TextureRect" parent="Hud/Control/Crosshair" unique_id=792652396]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -977,7 +923,7 @@ SpreadR = NodePath("PlayerView/CameraMotionGlobal/CamRotY/CamRotX/CameraMotionLo
 Director = NodePath("PlayerView/CameraMotionGlobal/CamRotY/CamRotX/CameraMotionLocal/Camera/SpreadR/Director")
 
 [node name="PlayerController" type="CharacterBody3D" parent="Node/Viewport/Player" unique_id=2137626878]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
+transform = Transform3D(0.99988776, 6.5494743e-10, 0.014983451, -6.5494743e-10, 1, -4.9059715e-12, -0.014983451, -4.9059715e-12, 0.99988776, 0, 8, 0)
 collision_layer = 2
 collision_mask = 9
 wall_min_slide_angle = 0.0
@@ -2189,5 +2135,4 @@ libraries/ = SubResource("AnimationLibrary_jmx6n")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Node/Viewport" unique_id=1938736348]
 environment = SubResource("Environment_fgofq")
 
-[node name="Map" parent="Node/Viewport" unique_id=470715279 instance=ExtResource("20_tfod6")]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
+[node name="DummyMap2" parent="Node/Viewport" unique_id=470715279 instance=ExtResource("23_lbihj")]

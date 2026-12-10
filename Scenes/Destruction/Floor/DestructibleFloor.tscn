@@ -3,45 +3,51 @@
 [ext_resource type="Material" uid="uid://d3ndqccnd78is" path="res://Materials/Floor.tres" id="1_luakj"]
 [ext_resource type="ArrayMesh" uid="uid://df8tkn4d5x037" path="res://Meshes/Destruction/SurfaceFloor.res" id="2_iwwfh"]
 [ext_resource type="Script" uid="uid://dw6xcayjubgke" path="res://Scripts/Destruction/Destructible.cs" id="3_1n5ja"]
+[ext_resource type="Material" uid="uid://by4u5km16jo5m" path="res://Materials/FloorInside.tres" id="4_ge2ss"]
 [ext_resource type="ArrayMesh" uid="uid://ddrrffc3o1fxf" path="res://Meshes/Destruction/FloorBeams.res" id="4_luakj"]
-[ext_resource type="Material" uid="uid://by4u5km16jo5m" path="res://Materials/FloorInside.tres" id="4_pwrgw"]
+[ext_resource type="ArrayMesh" uid="uid://cndy7lj5a4bsa" path="res://Meshes/Destruction/SurfaceFloorInside.res" id="5_vpila"]
 [ext_resource type="Material" uid="uid://dx8ty1i322xrh" path="res://Materials/FloorBeams.tres" id="6_1n5ja"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_raj38"]
-size = Vector3(4, 0.2, 4)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_luakj"]
 data = PackedVector3Array(0.92499995, -0.099999994, -2, 1.0749999, -0.099999994, 2, 1.0749999, -0.099999994, -2, 0.92499995, -0.099999994, -2, 0.92499995, -0.099999994, 2, 1.0749999, -0.099999994, 2, 1.0749999, 0.099999994, -2, 0.92499995, 0.099999994, 2, 0.92499995, 0.099999994, -2, 1.0749999, 0.099999994, -2, 1.0749999, 0.099999994, 2, 0.92499995, 0.099999994, 2, -0.92499995, -0.099999994, 2, -1.0749999, -0.099999994, -2, -1.0749999, -0.099999994, 2, -0.92499995, -0.099999994, 2, -0.92499995, -0.099999994, -2, -1.0749999, -0.099999994, -2, -1.0749999, 0.099999994, 2, -0.92499995, 0.099999994, -2, -0.92499995, 0.099999994, 2, -1.0749999, 0.099999994, 2, -1.0749999, 0.099999994, -2, -0.92499995, 0.099999994, -2, -2, -0.099999994, -0.92499995, 2, -0.099999994, -1.0749999, -2, -0.099999994, -1.0749999, -2, -0.099999994, -0.92499995, 2, -0.099999994, -0.92499995, 2, -0.099999994, -1.0749999, -2, 0.099999994, -1.0749999, 2, 0.099999994, -0.92499995, -2, 0.099999994, -0.92499995, -2, 0.099999994, -1.0749999, 2, 0.099999994, -1.0749999, 2, 0.099999994, -0.92499995, -1.0749999, 0.099999994, 2, -0.92499995, -0.099999994, 2, -1.0749999, -0.099999994, 2, -1.0749999, 0.099999994, 2, -0.92499995, 0.099999994, 2, -0.92499995, -0.099999994, 2, 0.92499995, 0.099999994, 2, 1.0749999, -0.099999994, 2, 0.92499995, -0.099999994, 2, 0.92499995, 0.099999994, 2, 1.0749999, 0.099999994, 2, 1.0749999, -0.099999994, 2, -0.92499995, 0.099999994, -2, -1.0749999, -0.099999994, -2, -0.92499995, -0.099999994, -2, -0.92499995, 0.099999994, -2, -1.0749999, 0.099999994, -2, -1.0749999, -0.099999994, -2, 0.92499995, 0.099999994, -2, 0.92499995, -0.099999994, 2, 0.92499995, -0.099999994, -2, 0.92499995, 0.099999994, -2, 0.92499995, 0.099999994, 2, 0.92499995, -0.099999994, 2, 2, 0.099999994, 1.0749999, 2, -0.099999994, 0.92499995, 2, -0.099999994, 1.0749999, 2, 0.099999994, 1.0749999, 2, 0.099999994, 0.92499995, 2, -0.099999994, 0.92499995, -2, 0.099999994, -1.0749999, -2, -0.099999994, -0.92499995, -2, -0.099999994, -1.0749999, -2, 0.099999994, -1.0749999, -2, 0.099999994, -0.92499995, -2, -0.099999994, -0.92499995, -2, 0.099999994, -0.92499995, 2, -0.099999994, -0.92499995, -2, -0.099999994, -0.92499995, -2, 0.099999994, -0.92499995, 2, 0.099999994, -0.92499995, 2, -0.099999994, -0.92499995, -2, 0.099999994, 0.92499995, -2, -0.099999994, 1.0749999, -2, -0.099999994, 0.92499995, -2, 0.099999994, 0.92499995, -2, 0.099999994, 1.0749999, -2, -0.099999994, 1.0749999, 2, 0.099999994, 0.92499995, -2, -0.099999994, 0.92499995, 2, -0.099999994, 0.92499995, 2, 0.099999994, 0.92499995, -2, 0.099999994, 0.92499995, -2, -0.099999994, 0.92499995, 2, 0.099999994, -1.0749999, -2, -0.099999994, -1.0749999, 2, -0.099999994, -1.0749999, 2, 0.099999994, -1.0749999, -2, 0.099999994, -1.0749999, -2, -0.099999994, -1.0749999, 2, -0.099999994, 0.92499995, -2, -0.099999994, 1.0749999, 2, -0.099999994, 1.0749999, 2, -0.099999994, 0.92499995, -2, -0.099999994, 0.92499995, -2, -0.099999994, 1.0749999, 2, 0.099999994, 1.0749999, -2, 0.099999994, 0.92499995, 2, 0.099999994, 0.92499995, 2, 0.099999994, 1.0749999, -2, 0.099999994, 1.0749999, -2, 0.099999994, 0.92499995, -0.92499995, 0.099999994, 2, -0.92499995, -0.099999994, -2, -0.92499995, -0.099999994, 2, -0.92499995, 0.099999994, 2, -0.92499995, 0.099999994, -2, -0.92499995, -0.099999994, -2, 1.0749999, 0.099999994, -2, 0.92499995, -0.099999994, -2, 1.0749999, -0.099999994, -2, 1.0749999, 0.099999994, -2, 0.92499995, 0.099999994, -2, 0.92499995, -0.099999994, -2, -2, 0.099999994, 1.0749999, 2, -0.099999994, 1.0749999, -2, -0.099999994, 1.0749999, -2, 0.099999994, 1.0749999, 2, 0.099999994, 1.0749999, 2, -0.099999994, 1.0749999, 2, 0.099999994, -0.92499995, 2, -0.099999994, -1.0749999, 2, -0.099999994, -0.92499995, 2, 0.099999994, -0.92499995, 2, 0.099999994, -1.0749999, 2, -0.099999994, -1.0749999, 1.0749999, 0.099999994, 2, 1.0749999, -0.099999994, -2, 1.0749999, -0.099999994, 2, 1.0749999, 0.099999994, 2, 1.0749999, 0.099999994, -2, 1.0749999, -0.099999994, -2, -1.0749999, 0.099999994, -2, -1.0749999, -0.099999994, 2, -1.0749999, -0.099999994, -2, -1.0749999, 0.099999994, -2, -1.0749999, 0.099999994, 2, -1.0749999, -0.099999994, 2)
 
 [node name="DestructibleFloor" type="Node3D" unique_id=155879927]
 
-[node name="Floor" type="CSGMesh3D" parent="." unique_id=320254410 node_paths=PackedStringArray("Placeholders")]
-material_override = ExtResource("1_luakj")
-gi_mode = 0
-calculate_tangents = false
-use_collision = true
-mesh = ExtResource("2_iwwfh")
+[node name="Floor" type="StaticBody3D" parent="." unique_id=987636767 node_paths=PackedStringArray("Mesh", "Collider", "Placeholders")]
 script = ExtResource("3_1n5ja")
 DestScalMult = 1.25
+Mesh = NodePath("Mesh")
+Collider = NodePath("Collider")
 Placeholders = []
 
-[node name="FloorInside" type="CSGMesh3D" parent="." unique_id=103245560 node_paths=PackedStringArray("Placeholders")]
-material_override = ExtResource("4_pwrgw")
-gi_mode = 0
-calculate_tangents = false
-use_collision = true
-mesh = SubResource("BoxMesh_raj38")
+[node name="Mesh" type="MeshInstance3D" parent="Floor" unique_id=383653057]
+material_override = ExtResource("1_luakj")
+mesh = ExtResource("2_iwwfh")
+skeleton = NodePath("")
+
+[node name="Collider" type="CollisionShape3D" parent="Floor" unique_id=1866070744]
+
+[node name="FloorInside" type="StaticBody3D" parent="." unique_id=887335047 node_paths=PackedStringArray("Mesh", "Collider", "Placeholders")]
 script = ExtResource("3_1n5ja")
 DestScalMult = 1.5
+Mesh = NodePath("Mesh")
+Collider = NodePath("Collider")
 Placeholders = []
 
-[node name="Beams" type="StaticBody3D" parent="." unique_id=430677441]
+[node name="Mesh" type="MeshInstance3D" parent="FloorInside" unique_id=989409724]
+material_override = ExtResource("4_ge2ss")
+mesh = ExtResource("5_vpila")
+skeleton = NodePath("")
 
-[node name="Collider" type="CollisionShape3D" parent="Beams" unique_id=851083165]
-shape = SubResource("ConcavePolygonShape3D_luakj")
+[node name="Collider" type="CollisionShape3D" parent="FloorInside" unique_id=98579620]
+
+[node name="Beams" type="StaticBody3D" parent="." unique_id=430677441]
 
 [node name="Mesh" type="MeshInstance3D" parent="Beams" unique_id=2135161993]
 material_override = ExtResource("6_1n5ja")
 gi_mode = 0
 mesh = ExtResource("4_luakj")
 skeleton = NodePath("../..")
+
+[node name="Collider" type="CollisionShape3D" parent="Beams" unique_id=851083165]
+shape = SubResource("ConcavePolygonShape3D_luakj")

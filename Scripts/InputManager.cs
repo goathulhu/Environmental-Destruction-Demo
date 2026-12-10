@@ -159,6 +159,7 @@ public partial class InputManager : Node
 			new InputBind("lmb", MouseButton.Left),
 			new InputBind("rmb", MouseButton.Right),
 			new InputBind("mmb", MouseButton.Middle),
+			new InputBind("switchqualitymode", Key.Q),
 			
 			// rebindable
 			new InputBind("primary", MouseButton.Left),

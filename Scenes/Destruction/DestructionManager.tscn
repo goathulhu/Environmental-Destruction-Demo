@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://j7pv4whu6c8j"]
+
+[ext_resource type="Script" uid="uid://bdusgovkq7fel" path="res://Scripts/Destruction/DestructionManager.cs" id="1_op28w"]
+[ext_resource type="ArrayMesh" uid="uid://cdcj7uvweivl7" path="res://Meshes/Destruction/DestructionBlobV2.res" id="2_5k7bc"]
+
+[node name="DestructionManager" type="Node" unique_id=1392751430 node_paths=PackedStringArray("Get")]
+script = ExtResource("1_op28w")
+Get = NodePath("Get")
+
+[node name="Get" type="Node3D" parent="." unique_id=1123157195]
+
+[node name="DestructionBlob" type="MeshInstance3D" parent="." unique_id=285503492]
+cast_shadow = 0
+mesh = ExtResource("2_5k7bc")
+
+[node name="OtherDestructionBlob" type="MeshInstance3D" parent="." unique_id=2116911274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+cast_shadow = 0
+mesh = ExtResource("2_5k7bc")

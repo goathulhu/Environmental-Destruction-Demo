@@ -20,6 +20,7 @@ public partial class Fullbody : Node3D
 	private float LRHangLimit = 1.5f;
 	private float LRHangLerp = 0f;
 	private float DiaRot = 0f;
+	private float TurnMult = 1.25f;
 	
 	public override void _Ready()
 	{
@@ -42,7 +43,8 @@ public partial class Fullbody : Node3D
 		Vector2 InputVector = InputManager.GetMovementInputVector();
 		DiaRot = Mathf.Lerp(DiaRot, InputVector.X * -InputVector.Y * Mathf.DegToRad(45f), DeltaTime * 4f);
 		
-		LRHang += Mathf.DegToRad(Player.DeltaCameraRot.Y);
+		//LRHang += Mathf.DegToRad(Player.DeltaCameraRot.Y);
+		LRHang += Mathf.DegToRad(Player.DeltaCameraRot.Y * TurnMult);
 		LRHang = Mathf.Clamp(Mathf.Lerp(LRHang, 0f, DeltaTime * LRHangLerp), -LRHangLimit, LRHangLimit);
 		
 		if (Player.WalkTimer > 0f)
@@ -60,6 +62,7 @@ public partial class Fullbody : Node3D
 			if (InputManager.Hold("sprint"))
 			{
 				LRHangLerp = 5f;
+				TurnMult = 1f;
 				LRHangLimit = Mathf.Lerp(LRHangLimit, 2f, DeltaTime * 8f);
 				
 				FootLeft.Position = FootLeft.Position.Lerp(new Vector3(
@@ -80,6 +83,7 @@ public partial class Fullbody : Node3D
 			else
 			{
 				LRHangLerp = 5f;
+				TurnMult = 0.75f;
 				LRHangLimit = Mathf.Lerp(LRHangLimit, 2f, DeltaTime * 8f);
 				
 				if (InputVector.Y != 0f)
@@ -123,6 +127,7 @@ public partial class Fullbody : Node3D
 		else
 		{
 			LRHangLerp = 0f;
+			TurnMult = 1.25f;
 			LRHangLimit = Mathf.Lerp(LRHangLimit, 1.5f, DeltaTime * 8f);
 			
 			if (InputManager.Hold("crouch"))

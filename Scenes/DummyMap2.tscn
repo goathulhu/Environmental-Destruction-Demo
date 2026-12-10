@@ -1,0 +1,745 @@
+[gd_scene format=3 uid="uid://blk8xv6tdlxuv"]
+
+[ext_resource type="Script" uid="uid://c5iu3aonin24f" path="res://Scripts/Misc/QualityManager.cs" id="1_bu8v1"]
+[ext_resource type="PackedScene" uid="uid://btntnfln4jlei" path="res://Scenes/Destruction/Floor/DestructibleFloorPlaceholder.tscn" id="2_siiyl"]
+[ext_resource type="PackedScene" uid="uid://blvoo1ejelp37" path="res://Scenes/Destruction/Wall/DestructibleWallPlaceholder.tscn" id="3_esyeo"]
+[ext_resource type="PackedScene" uid="uid://puorrcej4u63" path="res://Scenes/Destruction/Wall/DestructibleDoorWallPlaceholder.tscn" id="4_s74iu"]
+
+[sub_resource type="Curve" id="Curve_1apju"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.1, 1), 0.0, 0.0, 0, 0, Vector2(0.9, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_chpm4"]
+curve = SubResource("Curve_1apju")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gk0ph"]
+lifetime_randomness = 1.0
+emission_shape_scale = Vector3(4, 4, 4)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+angle_min = -720.0
+angle_max = 720.0
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_max = 0.02
+gravity = Vector3(0, 0, 0)
+attractor_interaction_enabled = false
+scale_min = 0.0
+scale_curve = SubResource("CurveTexture_chpm4")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rajel"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.6651851, 0.6651851, 0.6651851, 1)
+metallic_specular = 0.0
+backlight_enabled = true
+backlight = Color(1, 1, 1, 1)
+distance_fade_mode = 2
+distance_fade_max_distance = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_4f6p4"]
+material = SubResource("StandardMaterial3D_rajel")
+size = Vector2(0.015, 0.015)
+
+[node name="DummyMap2" type="Node3D" unique_id=470715279]
+
+[node name="QualityManager" type="Node" parent="." unique_id=459674988 node_paths=PackedStringArray("HighQuals", "LowQuals")]
+script = ExtResource("1_bu8v1")
+HighQuals = [NodePath("../Lights/HighQual"), NodePath("../Particles")]
+LowQuals = []
+
+[node name="Particles" type="Node3D" parent="." unique_id=721991197]
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="Particles" unique_id=221204433]
+transform = Transform3D(3.5, 0, 0, 0, 0.5, 0, 0, 0, 3.5, 0, 2, 0)
+cast_shadow = 0
+amount = 2500
+lifetime = 16.0
+preprocess = 16.0
+randomness = 1.0
+draw_order = 3
+transform_align = 1
+transform_align_channel_filter = 1
+process_material = SubResource("ParticleProcessMaterial_gk0ph")
+draw_pass_1 = SubResource("QuadMesh_4f6p4")
+
+[node name="GPUParticles3D3" type="GPUParticles3D" parent="Particles" unique_id=1187399490]
+transform = Transform3D(3.5, 0, 0, 0, 0.5, 0, 0, 0, 3.5, 0, 2, -28)
+cast_shadow = 0
+amount = 2500
+lifetime = 16.0
+preprocess = 16.0
+randomness = 1.0
+draw_order = 3
+transform_align = 1
+transform_align_channel_filter = 1
+process_material = SubResource("ParticleProcessMaterial_gk0ph")
+draw_pass_1 = SubResource("QuadMesh_4f6p4")
+
+[node name="GPUParticles3D4" type="GPUParticles3D" parent="Particles" unique_id=182536656]
+transform = Transform3D(3.5, 0, 0, 0, 0.5, 0, 0, 0, 3.5, 0, -2, 0)
+cast_shadow = 0
+amount = 2500
+lifetime = 16.0
+preprocess = 16.0
+randomness = 1.0
+draw_order = 3
+transform_align = 1
+transform_align_channel_filter = 1
+process_material = SubResource("ParticleProcessMaterial_gk0ph")
+draw_pass_1 = SubResource("QuadMesh_4f6p4")
+
+[node name="GPUParticles3D5" type="GPUParticles3D" parent="Particles" unique_id=1035402531]
+transform = Transform3D(3.5, 0, 0, 0, 0.5, 0, 0, 0, 3.5, 0, -2, -28)
+cast_shadow = 0
+amount = 2500
+lifetime = 16.0
+preprocess = 16.0
+randomness = 1.0
+draw_order = 3
+transform_align = 1
+transform_align_channel_filter = 1
+process_material = SubResource("ParticleProcessMaterial_gk0ph")
+draw_pass_1 = SubResource("QuadMesh_4f6p4")
+
+[node name="Lights" type="Node3D" parent="." unique_id=169200357]
+
+[node name="HighQual" type="Node3D" parent="Lights" unique_id=1037252545]
+
+[node name="OmniLight3D1" type="OmniLight3D" parent="Lights/HighQual" unique_id=1417575508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3, -8)
+light_indirect_energy = 0.0
+light_specular = 0.0
+light_bake_mode = 0
+shadow_enabled = true
+shadow_bias = 0.0
+shadow_normal_bias = 0.0
+shadow_transmittance_bias = 0.0
+shadow_blur = 7.0
+omni_range = 16.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Lights/HighQual" unique_id=32941982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3, -16)
+light_indirect_energy = 0.0
+light_specular = 0.0
+light_bake_mode = 0
+shadow_enabled = true
+shadow_bias = 0.0
+shadow_normal_bias = 0.0
+shadow_transmittance_bias = 0.0
+shadow_blur = 7.0
+omni_range = 16.0
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Lights/HighQual" unique_id=1662936861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3, -20)
+light_indirect_energy = 0.0
+light_specular = 0.0
+light_bake_mode = 0
+shadow_enabled = true
+shadow_bias = 0.0
+shadow_normal_bias = 0.0
+shadow_transmittance_bias = 0.0
+shadow_blur = 7.0
+omni_range = 16.0
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="Lights/HighQual" unique_id=410291162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3, -28)
+light_indirect_energy = 0.0
+light_specular = 0.0
+light_bake_mode = 0
+shadow_enabled = true
+shadow_bias = 0.0
+shadow_normal_bias = 0.0
+shadow_transmittance_bias = 0.0
+shadow_blur = 7.0
+omni_range = 16.0
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="Lights/HighQual" unique_id=1866512571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -12)
+light_indirect_energy = 0.0
+light_specular = 0.0
+light_bake_mode = 0
+shadow_enabled = true
+shadow_bias = 0.0
+shadow_normal_bias = 0.0
+shadow_transmittance_bias = 0.0
+shadow_blur = 7.0
+omni_range = 16.0
+
+[node name="OmniLight3D8" type="OmniLight3D" parent="Lights/HighQual" unique_id=337590735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -4)
+light_indirect_energy = 0.0
+light_specular = 0.0
+light_bake_mode = 0
+shadow_enabled = true
+shadow_bias = 0.0
+shadow_normal_bias = 0.0
+shadow_transmittance_bias = 0.0
+shadow_blur = 7.0
+omni_range = 16.0
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="Lights/HighQual" unique_id=441916850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -20)
+light_indirect_energy = 0.0
+light_specular = 0.0
+light_bake_mode = 0
+shadow_enabled = true
+shadow_bias = 0.0
+shadow_normal_bias = 0.0
+shadow_transmittance_bias = 0.0
+shadow_blur = 7.0
+omni_range = 16.0
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="Lights/HighQual" unique_id=1563045242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -28)
+light_indirect_energy = 0.0
+light_specular = 0.0
+light_bake_mode = 0
+shadow_enabled = true
+shadow_bias = 0.0
+shadow_normal_bias = 0.0
+shadow_transmittance_bias = 0.0
+shadow_blur = 7.0
+omni_range = 16.0
+
+[node name="Walls" type="Node3D" parent="." unique_id=169747940]
+
+[node name="DestructibleWallPlaceholder" parent="Walls" unique_id=2141067041 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 2, -4)
+
+[node name="DestructibleWallPlaceholder2" parent="Walls" unique_id=2141523424 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 2, -4)
+
+[node name="DestructibleWallPlaceholder14" parent="Walls" unique_id=352580923 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 2, 0)
+
+[node name="DestructibleWallPlaceholder15" parent="Walls" unique_id=1096516823 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 2, 0)
+
+[node name="DestructibleWallPlaceholder4" parent="Walls" unique_id=916282113 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 2, -12)
+
+[node name="DestructibleWallPlaceholder5" parent="Walls" unique_id=1946707633 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 2, -8)
+
+[node name="DestructibleWallPlaceholder7" parent="Walls" unique_id=1306531022 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2, -6)
+
+[node name="DestructibleWallPlaceholder8" parent="Walls" unique_id=1882444869 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2, -6)
+
+[node name="DestructibleWallPlaceholder12" parent="Walls" unique_id=2066905641 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2, -18)
+
+[node name="DestructibleWallPlaceholder13" parent="Walls" unique_id=1513241879 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2, -18)
+
+[node name="DestructibleWallPlaceholder16" parent="Walls" unique_id=737502685 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, -6)
+
+[node name="DestructibleWallPlaceholder17" parent="Walls" unique_id=1379367085 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, -6)
+
+[node name="DestructibleWallPlaceholder18" parent="Walls" unique_id=1395809295 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, -18)
+
+[node name="DestructibleWallPlaceholder19" parent="Walls" unique_id=1812112541 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, -18)
+
+[node name="DestructibleWallPlaceholder3" parent="Walls" unique_id=1178546139 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 2, -12)
+
+[node name="DestructibleWallPlaceholder6" parent="Walls" unique_id=349830864 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 2, -16)
+
+[node name="DestructibleWallPlaceholder9" parent="Walls" unique_id=187426126 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, 2, -8)
+
+[node name="DestructibleWallPlaceholder10" parent="Walls" unique_id=1392135180 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, 2, -12)
+
+[node name="DestructibleWallPlaceholder11" parent="Walls" unique_id=1495138842 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, 2, -16)
+
+[node name="DestructibleWallPlaceholder20" parent="Walls" unique_id=1336408290 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 2, -8)
+
+[node name="DestructibleWallPlaceholder21" parent="Walls" unique_id=346477149 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 2, -12)
+
+[node name="DestructibleWallPlaceholder22" parent="Walls" unique_id=598364436 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 2, -16)
+
+[node name="DestructibleWallPlaceholder23" parent="Walls" unique_id=661607812 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 2, -24)
+
+[node name="DestructibleWallPlaceholder24" parent="Walls" unique_id=1201192359 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 2, -20)
+
+[node name="DestructibleWallPlaceholder27" parent="Walls" unique_id=117727882 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2, -30)
+
+[node name="DestructibleWallPlaceholder28" parent="Walls" unique_id=1221161934 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2, -30)
+
+[node name="DestructibleWallPlaceholder31" parent="Walls" unique_id=1397150923 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, -30)
+
+[node name="DestructibleWallPlaceholder32" parent="Walls" unique_id=399423277 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, -30)
+
+[node name="DestructibleWallPlaceholder33" parent="Walls" unique_id=572683186 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 2, -24)
+
+[node name="DestructibleWallPlaceholder34" parent="Walls" unique_id=2006645720 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 2, -28)
+
+[node name="DestructibleWallPlaceholder35" parent="Walls" unique_id=2090378698 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, 2, -20)
+
+[node name="DestructibleWallPlaceholder36" parent="Walls" unique_id=491529094 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, 2, -24)
+
+[node name="DestructibleWallPlaceholder37" parent="Walls" unique_id=2123203907 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, 2, -28)
+
+[node name="DestructibleWallPlaceholder38" parent="Walls" unique_id=1517881550 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 2, -20)
+
+[node name="DestructibleWallPlaceholder39" parent="Walls" unique_id=1794622936 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 2, -24)
+
+[node name="DestructibleWallPlaceholder40" parent="Walls" unique_id=2131195389 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 2, -28)
+
+[node name="DestructibleWallPlaceholder25" parent="Walls" unique_id=126469989 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, -2, -4)
+
+[node name="DestructibleWallPlaceholder26" parent="Walls" unique_id=2094327499 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, -2, -4)
+
+[node name="DestructibleWallPlaceholder29" parent="Walls" unique_id=1921726514 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, -2, 0)
+
+[node name="DestructibleWallPlaceholder30" parent="Walls" unique_id=970950404 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, -2, 0)
+
+[node name="DestructibleWallPlaceholder41" parent="Walls" unique_id=557070114 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, -2, -12)
+
+[node name="DestructibleWallPlaceholder42" parent="Walls" unique_id=1946066551 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, -2, -8)
+
+[node name="DestructibleWallPlaceholder43" parent="Walls" unique_id=2056997933 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -2, -6)
+
+[node name="DestructibleWallPlaceholder73" parent="Walls" unique_id=442607696 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 2)
+
+[node name="DestructibleWallPlaceholder74" parent="Walls" unique_id=57258666 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 2)
+
+[node name="DestructibleWallPlaceholder44" parent="Walls" unique_id=568342953 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -2, -6)
+
+[node name="DestructibleWallPlaceholder45" parent="Walls" unique_id=2039875820 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -2, -18)
+
+[node name="DestructibleWallPlaceholder46" parent="Walls" unique_id=1946324342 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -2, -18)
+
+[node name="DestructibleWallPlaceholder47" parent="Walls" unique_id=2071379530 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -2, -6)
+
+[node name="DestructibleWallPlaceholder48" parent="Walls" unique_id=73544220 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -2, -6)
+
+[node name="DestructibleWallPlaceholder49" parent="Walls" unique_id=1563108223 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -2, -18)
+
+[node name="DestructibleWallPlaceholder50" parent="Walls" unique_id=1140736193 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -2, -18)
+
+[node name="DestructibleWallPlaceholder51" parent="Walls" unique_id=1514859485 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, -2, -12)
+
+[node name="DestructibleWallPlaceholder52" parent="Walls" unique_id=459717400 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, -2, -16)
+
+[node name="DestructibleWallPlaceholder53" parent="Walls" unique_id=603180999 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, -2, -8)
+
+[node name="DestructibleWallPlaceholder54" parent="Walls" unique_id=1697148415 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, -2, -12)
+
+[node name="DestructibleWallPlaceholder55" parent="Walls" unique_id=1650668787 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, -2, -16)
+
+[node name="DestructibleWallPlaceholder56" parent="Walls" unique_id=86782851 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, -2, -8)
+
+[node name="DestructibleWallPlaceholder57" parent="Walls" unique_id=471973762 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, -2, -12)
+
+[node name="DestructibleWallPlaceholder58" parent="Walls" unique_id=1296901494 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, -2, -16)
+
+[node name="DestructibleWallPlaceholder59" parent="Walls" unique_id=591686848 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, -2, -24)
+
+[node name="DestructibleWallPlaceholder60" parent="Walls" unique_id=1077865961 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, -2, -20)
+
+[node name="DestructibleWallPlaceholder61" parent="Walls" unique_id=1842952482 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -2, -30)
+
+[node name="DestructibleWallPlaceholder62" parent="Walls" unique_id=462993016 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -2, -30)
+
+[node name="DestructibleWallPlaceholder63" parent="Walls" unique_id=1939562995 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -2, -30)
+
+[node name="DestructibleWallPlaceholder64" parent="Walls" unique_id=332300917 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -2, -30)
+
+[node name="DestructibleWallPlaceholder75" parent="Walls" unique_id=693020902 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -30)
+
+[node name="DestructibleWallPlaceholder76" parent="Walls" unique_id=991571999 instance=ExtResource("3_esyeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -30)
+
+[node name="DestructibleWallPlaceholder65" parent="Walls" unique_id=719345402 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, -2, -24)
+
+[node name="DestructibleWallPlaceholder66" parent="Walls" unique_id=1687516240 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, -2, -28)
+
+[node name="DestructibleWallPlaceholder67" parent="Walls" unique_id=805733567 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, -2, -20)
+
+[node name="DestructibleWallPlaceholder68" parent="Walls" unique_id=1772004144 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, -2, -24)
+
+[node name="DestructibleWallPlaceholder69" parent="Walls" unique_id=1717314127 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, -2, -28)
+
+[node name="DestructibleWallPlaceholder70" parent="Walls" unique_id=864190665 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, -2, -20)
+
+[node name="DestructibleWallPlaceholder71" parent="Walls" unique_id=1491261513 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, -2, -24)
+
+[node name="DestructibleWallPlaceholder72" parent="Walls" unique_id=1461166350 instance=ExtResource("3_esyeo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, -2, -28)
+
+[node name="DoorWalls" type="Node3D" parent="." unique_id=1489189656]
+
+[node name="DestructibleDoorWallPlaceholder" parent="DoorWalls" unique_id=646817634 instance=ExtResource("4_s74iu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 2, -8)
+
+[node name="DestructibleDoorWallPlaceholder2" parent="DoorWalls" unique_id=1212333605 instance=ExtResource("4_s74iu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 2, -16)
+
+[node name="DestructibleDoorWallPlaceholder3" parent="DoorWalls" unique_id=501146034 instance=ExtResource("4_s74iu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 2, -20)
+
+[node name="DestructibleDoorWallPlaceholder4" parent="DoorWalls" unique_id=549247488 instance=ExtResource("4_s74iu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 2, -28)
+
+[node name="DestructibleDoorWallPlaceholder5" parent="DoorWalls" unique_id=365721349 instance=ExtResource("4_s74iu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, -2, -8)
+
+[node name="DestructibleDoorWallPlaceholder6" parent="DoorWalls" unique_id=1151491945 instance=ExtResource("4_s74iu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, -2, -16)
+
+[node name="DestructibleDoorWallPlaceholder7" parent="DoorWalls" unique_id=651771393 instance=ExtResource("4_s74iu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, -2, -20)
+
+[node name="DestructibleDoorWallPlaceholder8" parent="DoorWalls" unique_id=1077548391 instance=ExtResource("4_s74iu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, -2, -28)
+
+[node name="Floors" type="Node3D" parent="." unique_id=932558615]
+
+[node name="DestructibleFloorPlaceholder" parent="Floors" unique_id=1919487647 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="DestructibleFloorPlaceholder4" parent="Floors" unique_id=553857297 instance=ExtResource("2_siiyl")]
+
+[node name="DestructibleFloorPlaceholder2" parent="Floors" unique_id=1108023860 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="DestructibleFloorPlaceholder3" parent="Floors" unique_id=1757571821 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
+
+[node name="DestructibleFloorPlaceholder5" parent="Floors" unique_id=872128661 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -8)
+
+[node name="DestructibleFloorPlaceholder14" parent="Floors" unique_id=412371634 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -8)
+
+[node name="DestructibleFloorPlaceholder6" parent="Floors" unique_id=1193920123 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -12)
+
+[node name="DestructibleFloorPlaceholder8" parent="Floors" unique_id=104260034 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -8)
+
+[node name="DestructibleFloorPlaceholder9" parent="Floors" unique_id=1901975832 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -12)
+
+[node name="DestructibleFloorPlaceholder17" parent="Floors" unique_id=316424961 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -8)
+
+[node name="DestructibleFloorPlaceholder18" parent="Floors" unique_id=1071568397 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -12)
+
+[node name="DestructibleFloorPlaceholder10" parent="Floors" unique_id=1539319349 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16)
+
+[node name="DestructibleFloorPlaceholder11" parent="Floors" unique_id=634396166 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -16)
+
+[node name="DestructibleFloorPlaceholder15" parent="Floors" unique_id=355894765 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -12)
+
+[node name="DestructibleFloorPlaceholder16" parent="Floors" unique_id=1292633109 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -16)
+
+[node name="DestructibleFloorPlaceholder12" parent="Floors" unique_id=1862993599 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -16)
+
+[node name="DestructibleFloorPlaceholder13" parent="Floors" unique_id=1254383502 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -16)
+
+[node name="DestructibleFloorPlaceholder7" parent="Floors" unique_id=1800500050 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+
+[node name="DestructibleFloorPlaceholder19" parent="Floors" unique_id=751514068 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)
+
+[node name="DestructibleFloorPlaceholder20" parent="Floors" unique_id=601586136 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -20)
+
+[node name="DestructibleFloorPlaceholder21" parent="Floors" unique_id=1874824548 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -20)
+
+[node name="DestructibleFloorPlaceholder22" parent="Floors" unique_id=502585471 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -24)
+
+[node name="DestructibleFloorPlaceholder23" parent="Floors" unique_id=636361179 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -20)
+
+[node name="DestructibleFloorPlaceholder24" parent="Floors" unique_id=1230808750 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -24)
+
+[node name="DestructibleFloorPlaceholder25" parent="Floors" unique_id=1894825716 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -20)
+
+[node name="DestructibleFloorPlaceholder26" parent="Floors" unique_id=1244989331 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -24)
+
+[node name="DestructibleFloorPlaceholder27" parent="Floors" unique_id=1552371747 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -28)
+
+[node name="DestructibleFloorPlaceholder28" parent="Floors" unique_id=769617533 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -28)
+
+[node name="DestructibleFloorPlaceholder29" parent="Floors" unique_id=1462757338 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -24)
+
+[node name="DestructibleFloorPlaceholder30" parent="Floors" unique_id=1322820595 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -28)
+
+[node name="DestructibleFloorPlaceholder31" parent="Floors" unique_id=1505171208 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -28)
+
+[node name="DestructibleFloorPlaceholder32" parent="Floors" unique_id=338749950 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -28)
+
+[node name="DestructibleFloorPlaceholder33" parent="Floors" unique_id=2021272990 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -4)
+
+[node name="DestructibleFloorPlaceholder35" parent="Floors" unique_id=1837704277 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -8)
+
+[node name="DestructibleFloorPlaceholder36" parent="Floors" unique_id=127675645 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -12)
+
+[node name="DestructibleFloorPlaceholder37" parent="Floors" unique_id=160116678 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4, -8)
+
+[node name="DestructibleFloorPlaceholder38" parent="Floors" unique_id=436872189 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4, -8)
+
+[node name="DestructibleFloorPlaceholder39" parent="Floors" unique_id=640977826 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4, -12)
+
+[node name="DestructibleFloorPlaceholder40" parent="Floors" unique_id=816815216 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4, -8)
+
+[node name="DestructibleFloorPlaceholder41" parent="Floors" unique_id=1625678167 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4, -12)
+
+[node name="DestructibleFloorPlaceholder42" parent="Floors" unique_id=796795424 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4, -8)
+
+[node name="DestructibleFloorPlaceholder43" parent="Floors" unique_id=425302886 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4, -12)
+
+[node name="DestructibleFloorPlaceholder44" parent="Floors" unique_id=420898184 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -16)
+
+[node name="DestructibleFloorPlaceholder45" parent="Floors" unique_id=1503481198 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4, -16)
+
+[node name="DestructibleFloorPlaceholder46" parent="Floors" unique_id=1042475608 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4, -12)
+
+[node name="DestructibleFloorPlaceholder47" parent="Floors" unique_id=28244384 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4, -16)
+
+[node name="DestructibleFloorPlaceholder48" parent="Floors" unique_id=775364525 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4, -16)
+
+[node name="DestructibleFloorPlaceholder49" parent="Floors" unique_id=687461269 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4, -16)
+
+[node name="DestructibleFloorPlaceholder50" parent="Floors" unique_id=1379247385 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -20)
+
+[node name="DestructibleFloorPlaceholder51" parent="Floors" unique_id=243987264 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -24)
+
+[node name="DestructibleFloorPlaceholder52" parent="Floors" unique_id=1188737010 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4, -20)
+
+[node name="DestructibleFloorPlaceholder53" parent="Floors" unique_id=2079114541 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4, -20)
+
+[node name="DestructibleFloorPlaceholder54" parent="Floors" unique_id=856235155 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4, -24)
+
+[node name="DestructibleFloorPlaceholder55" parent="Floors" unique_id=887282751 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4, -20)
+
+[node name="DestructibleFloorPlaceholder56" parent="Floors" unique_id=1953634385 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4, -24)
+
+[node name="DestructibleFloorPlaceholder57" parent="Floors" unique_id=841939146 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4, -20)
+
+[node name="DestructibleFloorPlaceholder58" parent="Floors" unique_id=1382289239 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4, -24)
+
+[node name="DestructibleFloorPlaceholder59" parent="Floors" unique_id=1131717120 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -28)
+
+[node name="DestructibleFloorPlaceholder60" parent="Floors" unique_id=183452792 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4, -28)
+
+[node name="DestructibleFloorPlaceholder61" parent="Floors" unique_id=1315502036 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4, -24)
+
+[node name="DestructibleFloorPlaceholder62" parent="Floors" unique_id=119137784 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4, -28)
+
+[node name="DestructibleFloorPlaceholder63" parent="Floors" unique_id=1897752635 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4, -28)
+
+[node name="DestructibleFloorPlaceholder64" parent="Floors" unique_id=591987221 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4, -28)
+
+[node name="DestructibleFloorPlaceholder34" parent="Floors" unique_id=31139794 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, -4)
+
+[node name="DestructibleFloorPlaceholder65" parent="Floors" unique_id=678965977 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, 0)
+
+[node name="DestructibleFloorPlaceholder66" parent="Floors" unique_id=1140952087 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, -8)
+
+[node name="DestructibleFloorPlaceholder67" parent="Floors" unique_id=125454712 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, -12)
+
+[node name="DestructibleFloorPlaceholder68" parent="Floors" unique_id=730758422 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -4, -8)
+
+[node name="DestructibleFloorPlaceholder69" parent="Floors" unique_id=530674514 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -4, -8)
+
+[node name="DestructibleFloorPlaceholder70" parent="Floors" unique_id=405368352 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -4, -12)
+
+[node name="DestructibleFloorPlaceholder71" parent="Floors" unique_id=674734184 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -4, -8)
+
+[node name="DestructibleFloorPlaceholder72" parent="Floors" unique_id=2090773953 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -4, -12)
+
+[node name="DestructibleFloorPlaceholder73" parent="Floors" unique_id=652625751 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -4, -8)
+
+[node name="DestructibleFloorPlaceholder74" parent="Floors" unique_id=1656354824 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -4, -12)
+
+[node name="DestructibleFloorPlaceholder75" parent="Floors" unique_id=1382918552 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, -16)
+
+[node name="DestructibleFloorPlaceholder76" parent="Floors" unique_id=2092890910 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -4, -16)
+
+[node name="DestructibleFloorPlaceholder77" parent="Floors" unique_id=1030144442 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -4, -12)
+
+[node name="DestructibleFloorPlaceholder78" parent="Floors" unique_id=1408185424 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -4, -16)
+
+[node name="DestructibleFloorPlaceholder79" parent="Floors" unique_id=1863517210 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -4, -16)
+
+[node name="DestructibleFloorPlaceholder80" parent="Floors" unique_id=317639270 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -4, -16)
+
+[node name="DestructibleFloorPlaceholder81" parent="Floors" unique_id=1971074973 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, -20)
+
+[node name="DestructibleFloorPlaceholder82" parent="Floors" unique_id=1719669286 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, -24)
+
+[node name="DestructibleFloorPlaceholder83" parent="Floors" unique_id=1916242695 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -4, -20)
+
+[node name="DestructibleFloorPlaceholder84" parent="Floors" unique_id=1174357804 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -4, -20)
+
+[node name="DestructibleFloorPlaceholder85" parent="Floors" unique_id=1806993205 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -4, -24)
+
+[node name="DestructibleFloorPlaceholder86" parent="Floors" unique_id=1102571759 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -4, -20)
+
+[node name="DestructibleFloorPlaceholder87" parent="Floors" unique_id=501926115 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -4, -24)
+
+[node name="DestructibleFloorPlaceholder88" parent="Floors" unique_id=865751674 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -4, -20)
+
+[node name="DestructibleFloorPlaceholder89" parent="Floors" unique_id=980121646 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -4, -24)
+
+[node name="DestructibleFloorPlaceholder90" parent="Floors" unique_id=1265248677 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, -28)
+
+[node name="DestructibleFloorPlaceholder91" parent="Floors" unique_id=1486495315 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -4, -28)
+
+[node name="DestructibleFloorPlaceholder92" parent="Floors" unique_id=732213121 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -4, -24)
+
+[node name="DestructibleFloorPlaceholder93" parent="Floors" unique_id=1132801980 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -4, -28)
+
+[node name="DestructibleFloorPlaceholder94" parent="Floors" unique_id=615199186 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -4, -28)
+
+[node name="DestructibleFloorPlaceholder95" parent="Floors" unique_id=992745740 instance=ExtResource("2_siiyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -4, -28)

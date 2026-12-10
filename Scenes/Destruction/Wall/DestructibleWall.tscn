@@ -4,22 +4,24 @@
 [ext_resource type="ArrayMesh" uid="uid://bg2nhpoj4shwa" path="res://Meshes/Destruction/SurfaceWall.res" id="2_icjv1"]
 [ext_resource type="Script" uid="uid://dw6xcayjubgke" path="res://Scripts/Destruction/Destructible.cs" id="3_1ljix"]
 [ext_resource type="Material" uid="uid://c8devu2tt17sb" path="res://Materials/WallBeams.tres" id="4_ep4fv"]
-[ext_resource type="PackedScene" uid="uid://n44uf26c4ay1" path="res://Scenes/Destruction/Wall/Fragments/DPWallFragments.tscn" id="8_eax1i"]
 [ext_resource type="ArrayMesh" uid="uid://bl5qmu1j5xlbv" path="res://Meshes/Destruction/WallBeamsSwitchFrame.res" id="8_smfk1"]
 [ext_resource type="ArrayMesh" uid="uid://qphw033mtax" path="res://Meshes/Destruction/PreWallBeamsSwitch.res" id="8_u33hy"]
 [ext_resource type="PackedScene" uid="uid://5vyw5cmsfx0v" path="res://Scenes/Destruction/Wall/Beams/DPWallBeam.tscn" id="10_eax1i"]
 
 [node name="DestructibleWall" type="Node3D" unique_id=155879927]
 
-[node name="Wall" type="CSGMesh3D" parent="." unique_id=2038983504 node_paths=PackedStringArray("Placeholders")]
-material_override = ExtResource("1_u33hy")
-gi_mode = 0
-calculate_tangents = false
-use_collision = true
-mesh = ExtResource("2_icjv1")
+[node name="Wall" type="StaticBody3D" parent="." unique_id=1893957913 node_paths=PackedStringArray("Mesh", "Collider", "Placeholders")]
 script = ExtResource("3_1ljix")
 DestScalMult = 1.5
-Placeholders = [NodePath("../BeamsPlaceholderMesh"), NodePath("../DpWallBeam1"), NodePath("../DpWallBeam2"), NodePath("../DpWallBeam3"), NodePath("../DpWallBeam4"), NodePath("../DpWallBeam5"), NodePath("../DPWallFragments1"), NodePath("../DPWallFragments2")]
+Mesh = NodePath("Mesh")
+Collider = NodePath("Collider")
+Placeholders = [NodePath("../BeamsPlaceholderMesh"), NodePath("../DpWallBeam1"), NodePath("../DpWallBeam2"), NodePath("../DpWallBeam3"), NodePath("../DpWallBeam4"), NodePath("../DpWallBeam5")]
+
+[node name="Mesh" type="MeshInstance3D" parent="Wall" unique_id=501939551]
+material_override = ExtResource("1_u33hy")
+mesh = ExtResource("2_icjv1")
+
+[node name="Collider" type="CollisionShape3D" parent="Wall" unique_id=1865175912]
 
 [node name="BeamsFrameMesh" type="MeshInstance3D" parent="." unique_id=155043082]
 material_override = ExtResource("4_ep4fv")
@@ -44,8 +46,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
 
 [node name="DpWallBeam5" parent="." unique_id=806650579 instance=ExtResource("10_eax1i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 0)
-
-[node name="DPWallFragments1" parent="." unique_id=1253961300 instance=ExtResource("8_eax1i")]
-
-[node name="DPWallFragments2" parent="." unique_id=1395129768 instance=ExtResource("8_eax1i")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
