@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c3eebtacr02qs"]
+
+[ext_resource type="Script" uid="uid://dw6xcayjubgke" path="res://Scripts/Destruction/Destructible.cs" id="1_idg7x"]
+[ext_resource type="Material" uid="uid://c4jxk1owsgcng" path="res://Materials/Wall.tres" id="2_y7in4"]
+[ext_resource type="ArrayMesh" uid="uid://cft15c5y0s5ux" path="res://Meshes/Destruction/SurfaceWallL.res" id="3_idg7x"]
+
+[node name="DestructibleWallL" type="Node3D" unique_id=155879927]
+
+[node name="Wall" type="StaticBody3D" parent="." unique_id=1360160491 node_paths=PackedStringArray("Mesh", "Collider", "Placeholders")]
+script = ExtResource("1_idg7x")
+DestScalMult = 1.5
+Mesh = NodePath("Mesh")
+Collider = NodePath("Collider")
+Placeholders = []
+
+[node name="Mesh" type="MeshInstance3D" parent="Wall" unique_id=1495101664]
+material_override = ExtResource("2_y7in4")
+mesh = ExtResource("3_idg7x")
+
+[node name="Collider" type="CollisionShape3D" parent="Wall" unique_id=468357886]

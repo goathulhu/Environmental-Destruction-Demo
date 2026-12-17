@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://l5bgab2c5ihi"]
+
+[ext_resource type="Script" uid="uid://bal5xaydadjni" path="res://Scripts/Placeholder.cs" id="1_ysptb"]
+[ext_resource type="PackedScene" uid="uid://d0iycavnnlw0c" path="res://Scenes/Destruction/Wall/DestructibleWallT.tscn" id="2_1peq1"]
+[ext_resource type="Material" uid="uid://l8f05ym68v5w" path="res://Materials/Placeholder.tres" id="3_u67h3"]
+[ext_resource type="ArrayMesh" uid="uid://by3chjgi0ho2l" path="res://Meshes/Destruction/SurfaceWallX.res" id="4_ysptb"]
+
+[node name="DestructibleWallXPlaceholder" type="Node3D" unique_id=2141523424]
+script = ExtResource("1_ysptb")
+Actuals = Array[PackedScene]([ExtResource("2_1peq1")])
+
+[node name="Mesh1" type="MeshInstance3D" parent="." unique_id=1871716391]
+material_override = ExtResource("3_u67h3")
+cast_shadow = 0
+mesh = ExtResource("4_ysptb")

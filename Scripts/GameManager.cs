@@ -1,4 +1,5 @@
 using Godot;
+using System.Collections.Generic;
 
 public partial class GameManager : Node3D
 {
@@ -37,18 +38,19 @@ public partial class GameManager : Node3D
 	[Export] public PackedScene PropChunkPrefab;
 	[Export] public PackedScene PoiChunkPrefab;
 	public Map CurrentMap;
-
+	
 	[ExportCategory("PhysicsCasts")]
 	[Export] RayCast3D Ray;
 	[Export] ShapeCast3D Sphere;
+	[Export] ShapeCast3D Box;
 	
 	[ExportCategory("GDShaderBridge")]
 	[Export] Node GDSB;
-
+	
 	// noise
 	private FastNoiseLite NoisePerlin = new FastNoiseLite();
 	private FastNoiseLite NoiseWall = new FastNoiseLite();
-
+	
 	public override void _Ready()
 	{
 		InputManager = (InputManager)GetTree().Root.FindChild("InputManager", true, false);
@@ -66,7 +68,7 @@ public partial class GameManager : Node3D
 		NoiseWall.SetFractalType(FastNoiseLite.FractalTypeEnum.None);
 		NoiseWall.SetSeed(696969);
 		NoiseWall.SetFrequency(1024f);
-
+		
 		//var NewMap = DummyMap.Instantiate();
 		//AddChild(NewMap);
 		//CurrentMap = (Map)NewMap;
@@ -127,18 +129,36 @@ public partial class GameManager : Node3D
 		
 		int Count = Sphere.GetCollisionCount();
 		Node[] Colliders = new Node[Count];
-		for (int i = 0; i < Count; i++)
+		for (int I = 0; I < Count; I++)
 		{
-			Colliders[i] = (Node)Sphere.GetCollider(i);
+			Colliders[I] = (Node)Sphere.GetCollider(I);
 		}
 		
 		return (Sphere.IsColliding(), Colliders);
+	}
+	
+	public (bool DidHit, Node[] Colliders) Boxcast(Vector3 At, Vector3 Size, uint CollisionMask)
+	{
+		Box.GlobalPosition = At;
+		((BoxShape3D)Box.Shape).Size = Size;
+		Box.CollisionMask = CollisionMask;
+		
+		Box.ForceShapecastUpdate();
+		
+		int Count = Box.GetCollisionCount();
+		Node[] Colliders = new Node[Count];
+		for (int I = 0; I < Count; I++)
+		{
+			Colliders[I] = (Node)Box.GetCollider(I);
+		}
+		
+		return (Box.IsColliding(), Colliders);
 	}
 
 	public float SamplePerlinNoise(int Seed, Vector2 Position, float Scale, float Height)
 	{
 		NoisePerlin.SetSeed(Seed);
-
+		
 		return ((NoisePerlin.GetNoise2D(Position.X * Scale, Position.Y * Scale) + 1f) * 0.5f) * Height;
 	}
 	

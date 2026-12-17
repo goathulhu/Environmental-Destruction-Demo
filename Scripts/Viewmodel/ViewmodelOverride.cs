@@ -28,9 +28,7 @@ public partial class ViewmodelOverride : Node3D
 	public ((Vector3 Rotation, Vector3 Position) Inn, 
 			(Vector3 Rotation, Vector3 Position) Mid, 
 			(Vector3 Rotation, Vector3 Position) Out)[] Layers = 
-			{
-				((Vector3.Zero, Vector3.Zero), (Vector3.Zero, Vector3.Zero), (Vector3.Zero, Vector3.Zero))
-			};
+			{ ((Vector3.Zero, Vector3.Zero), (Vector3.Zero, Vector3.Zero), (Vector3.Zero, Vector3.Zero)) };
 	
 	public override void _Ready()
 	{

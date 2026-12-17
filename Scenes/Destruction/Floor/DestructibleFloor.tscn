@@ -14,6 +14,7 @@ data = PackedVector3Array(0.92499995, -0.099999994, -2, 1.0749999, -0.099999994,
 [node name="DestructibleFloor" type="Node3D" unique_id=155879927]
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=987636767 node_paths=PackedStringArray("Mesh", "Collider", "Placeholders")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
 script = ExtResource("3_1n5ja")
 DestScalMult = 1.25
 Mesh = NodePath("Mesh")
@@ -28,6 +29,7 @@ skeleton = NodePath("")
 [node name="Collider" type="CollisionShape3D" parent="Floor" unique_id=1866070744]
 
 [node name="FloorInside" type="StaticBody3D" parent="." unique_id=887335047 node_paths=PackedStringArray("Mesh", "Collider", "Placeholders")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
 script = ExtResource("3_1n5ja")
 DestScalMult = 1.5
 Mesh = NodePath("Mesh")
@@ -42,6 +44,7 @@ skeleton = NodePath("")
 [node name="Collider" type="CollisionShape3D" parent="FloorInside" unique_id=98579620]
 
 [node name="Beams" type="StaticBody3D" parent="." unique_id=430677441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Beams" unique_id=2135161993]
 material_override = ExtResource("6_1n5ja")

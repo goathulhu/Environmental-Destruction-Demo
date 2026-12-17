@@ -77,7 +77,7 @@ public partial class DestructionManager : Node
 					Mathf.DegToRad(GameManager.Rng.RandfRange(0f, 360f)), 
 					Mathf.DegToRad(GameManager.Rng.RandfRange(0f, 360f)));
 			
-				Node[] Hits = GrabDest(QueDest.At, 2f);
+				List<Node> Hits = GrabDest(QueDest.At, 2f);
 				foreach (Node Hit in Hits)
 				{
 					switch (Hit)
@@ -150,18 +150,15 @@ public partial class DestructionManager : Node
 		HasQueuedCollapsables = false;
 	}
 	
-	private Node[] GrabDest(Vector3 At, float SphereSize)
+	private List<Node> GrabDest(Vector3 At, float SphereSize)
 	{
-		Node[] Hits = new Node[0];
+		List<Node> Hits = new();
 		
 		var Result = GameManager.Spherecast(At, SphereSize, (1 << 1 - 1) | (1 << 4 - 1));
 		if (!Result.DidHit) return Hits;
 		
 		foreach (Node Hit in Result.Colliders)
-		{
-			Array.Resize(ref Hits, Hits.Length + 1);
-			Hits[Hits.Length - 1] = Hit;
-		}
+			Hits.Add(Hit);
 		
 		return Hits;
 	}

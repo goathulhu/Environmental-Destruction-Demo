@@ -9,6 +9,7 @@ uniform float zoom : hint_range(0.1, 2.0) = 1.174;
 // s0.0 - z1.0
 // s0.1 - z1.095
 // s0.2 - z1.174
+// s0.25 - z1.208
 // s0.3 - z1.24
 // s0.4 - z1.298
 // s0.5 - z1.347
@@ -33,10 +34,10 @@ void fragment() {
 	vec2 hit_pos = view_pos * (hit_depth / plane_distance);
 	vec2 projected = hit_pos / hit_z;
 	
-	COLOR = texture(screen_texture, projected / extent * 0.5 + 0.5);
+	//COLOR = texture(screen_texture, projected / extent * 0.5 + 0.5);
 	
 	// edge test thingy
-	//vec2 uv = projected / extent * 0.5 + 0.5;
-	//if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) COLOR = vec4(0.0);
-	//else COLOR = texture(screen_texture, uv);
+	vec2 uv = projected / extent * 0.5 + 0.5;
+	if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) COLOR = vec4(0.0);
+	else COLOR = texture(screen_texture, uv);
 }

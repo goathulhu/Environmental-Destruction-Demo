@@ -31,6 +31,7 @@ public partial class QualityManager : Node
 				foreach (Node3D Thing in LowQuals)
 					Thing.Visible = false;
 				
+				Env.Environment.SsaoEnabled = true;
 				Env.Environment.VolumetricFogEnabled = true;
 				Env.Environment.AmbientLightSource = Godot.Environment.AmbientSource.Disabled;
 				LowQuality = false;
@@ -43,6 +44,7 @@ public partial class QualityManager : Node
 				foreach (Node3D Thing in LowQuals)
 					Thing.Visible = true;
 				
+				Env.Environment.SsaoEnabled = false;
 				Env.Environment.VolumetricFogEnabled = false;
 				Env.Environment.AmbientLightSource = Godot.Environment.AmbientSource.Color;
 				LowQuality = true;

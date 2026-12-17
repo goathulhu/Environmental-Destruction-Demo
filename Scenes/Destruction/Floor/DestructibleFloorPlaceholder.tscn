@@ -4,19 +4,27 @@
 [ext_resource type="PackedScene" uid="uid://bcss20gyp0y5t" path="res://Scenes/Destruction/Floor/DestructibleFloor.tscn" id="2_3jlmo"]
 [ext_resource type="Material" uid="uid://l8f05ym68v5w" path="res://Materials/Placeholder.tres" id="3_xt10h"]
 [ext_resource type="ArrayMesh" uid="uid://df8tkn4d5x037" path="res://Meshes/Destruction/SurfaceFloor.res" id="4_3jlmo"]
+[ext_resource type="ArrayMesh" uid="uid://cndy7lj5a4bsa" path="res://Meshes/Destruction/SurfaceFloorInside.res" id="5_s1x4v"]
 [ext_resource type="ArrayMesh" uid="uid://ddrrffc3o1fxf" path="res://Meshes/Destruction/FloorBeams.res" id="6_cn8c3"]
 
 [node name="DestructibleFloorPlaceholder" type="Node3D" unique_id=2141523424]
 script = ExtResource("1_t8ka0")
-SpawnDelay = 0.125
 Actuals = Array[PackedScene]([ExtResource("2_3jlmo")])
 
 [node name="Mesh1" type="MeshInstance3D" parent="." unique_id=1871716391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
 material_override = ExtResource("3_xt10h")
 cast_shadow = 0
 mesh = ExtResource("4_3jlmo")
 
 [node name="Mesh2" type="MeshInstance3D" parent="." unique_id=2045134383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
+material_override = ExtResource("3_xt10h")
+cast_shadow = 0
+mesh = ExtResource("5_s1x4v")
+
+[node name="Mesh3" type="MeshInstance3D" parent="." unique_id=1342634212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
 material_override = ExtResource("3_xt10h")
 cast_shadow = 0
 mesh = ExtResource("6_cn8c3")

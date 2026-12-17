@@ -68,6 +68,15 @@ _subresources={
 "save_to_file/fallback_path": "res://Meshes/Destruction/DoorWallBeamsSwitchFrame.res",
 "save_to_file/path": "uid://hfit1m5kkqqj"
 },
+"Destruction_DummyCutout": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/DummyCutout.res",
+"save_to_file/path": "uid://d32fy3i5vpert"
+},
 "Destruction_FloorBeams": {
 "generate/lightmap_uv": 0,
 "generate/lods": 0,
@@ -139,6 +148,51 @@ _subresources={
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://Meshes/Destruction/SurfaceWall.res",
 "save_to_file/path": "uid://bg2nhpoj4shwa"
+},
+"Destruction_SurfaceWallHalfI": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/SurfaceWallHalfI.res",
+"save_to_file/path": "uid://caml1qa6bocjc"
+},
+"Destruction_SurfaceWallI": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/SurfaceWallI.res",
+"save_to_file/path": "uid://bagw04qlmpqki"
+},
+"Destruction_SurfaceWallL": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/SurfaceWallL.res",
+"save_to_file/path": "uid://dgritxqkl04gy"
+},
+"Destruction_SurfaceWallT": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/SurfaceWallT.res",
+"save_to_file/path": "uid://cb0kg7xaqm4c5"
+},
+"Destruction_SurfaceWallX": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Meshes/Destruction/SurfaceWallX.res",
+"save_to_file/path": "uid://by3chjgi0ho2l"
 },
 "Destruction_WallBeamsBottomFrame": {
 "generate/lightmap_uv": 0,

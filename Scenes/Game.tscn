@@ -24,6 +24,7 @@
 [ext_resource type="Material" uid="uid://ckvcofm47mx8b" path="res://Materials/VM_Arms.tres" id="23_i0vto"]
 [ext_resource type="PackedScene" uid="uid://blk8xv6tdlxuv" path="res://Scenes/DummyMap2.tscn" id="23_lbihj"]
 [ext_resource type="Material" uid="uid://dticx6vj1kglt" path="res://Materials/Legs.tres" id="24_8e0uq"]
+[ext_resource type="PackedScene" uid="uid://cudxm3ojhxkyc" path="res://Scenes/Destruction/Cutouts/DoorCutout.tscn" id="25_8e0uq"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_3jf1l"]
 viewport_path = NodePath("Node/Viewport")
@@ -45,12 +46,14 @@ viewport_path = NodePath("Node/Viewport")
 resource_local_to_scene = true
 shader = ExtResource("2_raj38")
 shader_parameter/screen_texture = SubResource("ViewportTexture_raj38")
-shader_parameter/strength = 0.2000000095
-shader_parameter/zoom = 1.1740000525051202
+shader_parameter/strength = 0.30000001425
+shader_parameter/zoom = 1.2400000556401198
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_i0vto"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_71axn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7etct"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8e0uq"]
 shader = ExtResource("11_tfod6")
@@ -693,13 +696,23 @@ ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_energy = 0.5
 reflected_light_source = 1
 tonemap_mode = 2
+ssao_enabled = true
+ssao_power = 2.0
+ssao_detail = 0.0
+ssao_horizon = 0.0
+ssao_sharpness = 0.0
+ssao_light_affect = 1.0
+ssao_ao_channel_affect = 1.0
+sdfgi_use_occlusion = true
+sdfgi_read_sky_light = false
+sdfgi_bounce_feedback = 0.1
+sdfgi_y_scale = 0
 volumetric_fog_enabled = true
-volumetric_fog_density = 0.1
-volumetric_fog_albedo = Color(0.61222285, 0.61222285, 0.61222285, 1)
+volumetric_fog_density = 0.001
 volumetric_fog_emission_energy = 0.0
 volumetric_fog_gi_inject = 0.0
 volumetric_fog_anisotropy = 0.0
-volumetric_fog_temporal_reprojection_amount = 0.99
+volumetric_fog_temporal_reprojection_amount = 0.5
 
 [node name="Game" type="Node3D" unique_id=1528719548]
 
@@ -746,7 +759,6 @@ Ray = NodePath("Ray")
 Sphere = NodePath("Sphere")
 
 [node name="FPSLabel" type="RichTextLabel" parent="GameManager" unique_id=219577247]
-visible = false
 offset_left = 16.0
 offset_top = 16.0
 offset_right = 1040.0
@@ -770,7 +782,6 @@ scroll_following = true
 autowrap_mode = 0
 
 [node name="VersionLabel" type="RichTextLabel" parent="GameManager" unique_id=679126546]
-visible = false
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -806,6 +817,10 @@ target_position = Vector3(0, 0, 0)
 shape = SubResource("SphereShape3D_71axn")
 target_position = Vector3(0, 0, 0)
 
+[node name="Box" type="ShapeCast3D" parent="GameManager" unique_id=1697070462]
+shape = SubResource("BoxShape3D_7etct")
+target_position = Vector3(0, 0, 0)
+
 [node name="Console" parent="." unique_id=575845307 instance=ExtResource("5_8e0uq")]
 
 [node name="ProjectileManager" type="Node3D" parent="." unique_id=807729784]
@@ -828,7 +843,6 @@ grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="Inventory" type="Control" parent="Hud/Control" unique_id=773294149]
-visible = false
 custom_maximum_size = Vector2(0, 0)
 layout_mode = 1
 anchors_preset = 6
@@ -1470,6 +1484,7 @@ bones/67/rotation = Quaternion(-0.70710677, 0, 0, 0.70710677)
 bones/67/scale = Vector3(1, 1, 1)
 
 [node name="Arms" type="MeshInstance3D" parent="Node/Viewport/Player/PlayerView/CameraMotionGlobal/CamRotY/CamRotX/CameraMotionLocal/Viewmodel/Arms/LeftArm/OutTransform/MidTransform/InnTransform/RigTransform/Skeleton" unique_id=1503371143]
+layers = 2
 material_override = ExtResource("23_i0vto")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_3xnhn")
@@ -1982,6 +1997,7 @@ bones/67/rotation = Quaternion(-0.70710677, 0, 0, 0.70710677)
 bones/67/scale = Vector3(1, 1, 1)
 
 [node name="Arms" type="MeshInstance3D" parent="Node/Viewport/Player/PlayerView/CameraMotionGlobal/CamRotY/CamRotX/CameraMotionLocal/Viewmodel/Arms/RightArm/OutTransform/MidTransform/InnTransform/RigTransform/Skeleton" unique_id=1571114166]
+layers = 2
 material_override = ExtResource("23_i0vto")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_lbihj")
@@ -2136,3 +2152,9 @@ libraries/ = SubResource("AnimationLibrary_jmx6n")
 environment = SubResource("Environment_fgofq")
 
 [node name="DummyMap2" parent="Node/Viewport" unique_id=470715279 instance=ExtResource("23_lbihj")]
+
+[node name="DoorCutout" parent="." unique_id=590980047 instance=ExtResource("25_8e0uq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2, -12)
+
+[node name="DoorCutout2" parent="." unique_id=818017219 instance=ExtResource("25_8e0uq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2, -11)

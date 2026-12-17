@@ -3,8 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://6ya4uqgf7hyj" path="res://test/DefaultMaterial_2D_View.png" id="1_u3bjj"]
 
 [resource]
+specular_mode = 1
 albedo_texture = ExtResource("1_u3bjj")
 use_z_clip_scale = true
 z_clip_scale = 0.1
 use_fov_override = true
-fov_override = 45.0
+fov_override = 50.0

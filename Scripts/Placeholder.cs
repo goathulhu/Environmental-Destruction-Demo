@@ -3,30 +3,24 @@ using System;
 
 public partial class Placeholder : Node3D
 {
-	private float DeltaTime;
-	
-	private float SpawnDelayTimer = 0f;
-	[Export] private float SpawnDelay = 0.001f;
-	
+	[Export] int SpawnDelay = 1;
 	[Export] PackedScene[] Actuals;
 	
 	public override void _Process(double delta)
 	{
-		DeltaTime = (float)delta;
+		SpawnDelay--;
+		if (SpawnDelay > 0) return;
 		
-		SpawnDelayTimer += DeltaTime;
-		if (SpawnDelayTimer >= SpawnDelay) Swap();
-	}
-	
-	private void Swap()
-	{
-		foreach (PackedScene ActualScene in Actuals)
+		if (Actuals != null && Actuals.Length != 0)
 		{
-			Node3D Actual = (Node3D)ActualScene.Instantiate();
-			GetParent().AddChild(Actual, true);
-			Actual.GlobalPosition = GlobalPosition;
-			Actual.GlobalRotation = GlobalRotation;
-			Actual.Scale = Scale;
+			foreach (PackedScene ActualScene in Actuals)
+			{
+				Node3D Actual = (Node3D)ActualScene.Instantiate();
+				GetParent().AddChild(Actual, true);
+				Actual.GlobalPosition = GlobalPosition;
+				Actual.GlobalRotation = GlobalRotation;
+				Actual.Scale = Scale;
+			}
 		}
 		
 		QueueFree();
