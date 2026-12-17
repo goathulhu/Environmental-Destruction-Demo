@@ -43,7 +43,7 @@ public partial class Console : Node
 		Log(Name, "[color=darkgray]                '-------------- pre-alpha v0.1", Lt.Raw);
 		Log(Name, "", Lt.Raw);
 		Log(Name, "[color=darkgray] ,-systems-----", Lt.Raw);
-		Log(Name, "[color=darkgray] | Godot Engine v4.7", Lt.Raw);
+		Log(Name, "[color=darkgray] | Godot Engine v4.8", Lt.Raw);
 		Log(Name, "[color=darkgray] | dee_struction v1", Lt.Raw);
 		Log(Name, "[color=darkgray] |  + Manifold (via ManifoldNET)", Lt.Raw);
 		Log(Name, "[color=darkgray] '                                           -----licenses-,", Lt.Raw);

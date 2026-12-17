@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dw6xcayjubgke" path="res://Scripts/Destruction/Destructible.cs" id="1_b8f7i"]
 [ext_resource type="Material" uid="uid://c4jxk1owsgcng" path="res://Materials/Wall.tres" id="2_cx0wg"]
-[ext_resource type="ArrayMesh" uid="uid://bd0fwv7d0yfys" path="res://Meshes/Destruction/SurfaceWallX.res" id="3_b8f7i"]
+[ext_resource type="ArrayMesh" uid="uid://by3chjgi0ho2l" path="res://Meshes/Destruction/SurfaceWallX.res" id="3_b8f7i"]
 
 [node name="DestructibleWallX" type="Node3D" unique_id=155879927]
 

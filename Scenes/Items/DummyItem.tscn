@@ -30,7 +30,7 @@ Get = NodePath("OutTransform/MidTransform/InnTransform/shotgunviewmodel/Rig/Get"
 
 [node name="shotgunviewmodel" parent="Override/OutTransform/MidTransform/InnTransform" unique_id=650197618 instance=ExtResource("2_pn4x7")]
 
-[node name="Skeleton3D" parent="Override/OutTransform/MidTransform/InnTransform/shotgunviewmodel/Rig" parent_id_path=PackedInt32Array(650197618, 1241587558) index="0" unique_id=861584923]
+[node name="Skeleton3D" parent="Override/OutTransform/MidTransform/InnTransform/shotgunviewmodel/Rig" parent_id_path=PackedInt32Array(650197618, 248848214) index="0" unique_id=1785323280]
 bones/2/position = Vector3(-1, 1, 1)
 bones/4/position = Vector3(1, 1, 1)
 bones/6/position = Vector3(-0.04940003, -0.06849998, -0.65749997)
@@ -79,23 +79,23 @@ bones/68/position = Vector3(0.095299974, -0.2, 0.3000001)
 bones/70/position = Vector3(0, -0.07, -0.49999994)
 bones/85/position = Vector3(0, 0.07, -0.39249998)
 
-[node name="Arms" parent="Override/OutTransform/MidTransform/InnTransform/shotgunviewmodel/Rig/Skeleton3D" index="0" unique_id=847752008]
+[node name="Arms" parent="Override/OutTransform/MidTransform/InnTransform/shotgunviewmodel/Rig/Skeleton3D" index="0" unique_id=923224183]
 visible = false
 material_override = ExtResource("4_pn4x7")
 cast_shadow = 0
 
-[node name="Magazine" parent="Override/OutTransform/MidTransform/InnTransform/shotgunviewmodel/Rig/Skeleton3D" index="1" unique_id=1862419950]
+[node name="Magazine" parent="Override/OutTransform/MidTransform/InnTransform/shotgunviewmodel/Rig/Skeleton3D" index="1" unique_id=1452831329]
 material_override = ExtResource("4_fxggx")
 cast_shadow = 0
 
-[node name="shell" parent="Override/OutTransform/MidTransform/InnTransform/shotgunviewmodel/Rig/Skeleton3D" index="2" unique_id=1780191445]
+[node name="shell" parent="Override/OutTransform/MidTransform/InnTransform/shotgunviewmodel/Rig/Skeleton3D" index="2" unique_id=1258137552]
 material_override = ExtResource("4_fxggx")
 cast_shadow = 0
 
-[node name="Shotgun" parent="Override/OutTransform/MidTransform/InnTransform/shotgunviewmodel/Rig/Skeleton3D" index="3" unique_id=1019350721]
+[node name="Shotgun" parent="Override/OutTransform/MidTransform/InnTransform/shotgunviewmodel/Rig/Skeleton3D" index="3" unique_id=796603072]
 material_override = ExtResource("4_fxggx")
 cast_shadow = 0
 
-[node name="Get" type="Node3D" parent="Override/OutTransform/MidTransform/InnTransform/shotgunviewmodel/Rig" parent_id_path=PackedInt32Array(650197618, 1241587558) index="1" unique_id=457056871]
+[node name="Get" type="Node3D" parent="Override/OutTransform/MidTransform/InnTransform/shotgunviewmodel/Rig" parent_id_path=PackedInt32Array(650197618, 248848214) index="1" unique_id=457056871]
 
 [editable path="Override/OutTransform/MidTransform/InnTransform/shotgunviewmodel"]

@@ -24,7 +24,6 @@ Placeholders = []
 [node name="Mesh" type="MeshInstance3D" parent="Floor" unique_id=383653057]
 material_override = ExtResource("1_luakj")
 mesh = ExtResource("2_iwwfh")
-skeleton = NodePath("")
 
 [node name="Collider" type="CollisionShape3D" parent="Floor" unique_id=1866070744]
 
@@ -39,7 +38,6 @@ Placeholders = []
 [node name="Mesh" type="MeshInstance3D" parent="FloorInside" unique_id=989409724]
 material_override = ExtResource("4_ge2ss")
 mesh = ExtResource("5_vpila")
-skeleton = NodePath("")
 
 [node name="Collider" type="CollisionShape3D" parent="FloorInside" unique_id=98579620]
 

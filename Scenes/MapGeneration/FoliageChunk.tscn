@@ -1,4 +1,4 @@
 [gd_scene format=3 uid="uid://ct4y6v02cln0o"]
 
-[node name="FoliageChunk" type="MultiMeshInstance3D"]
+[node name="FoliageChunk" type="MultiMeshInstance3D" unique_id=2069371889]
 cast_shadow = 0

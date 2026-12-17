@@ -23,7 +23,6 @@ shape = SubResource("ConcavePolygonShape3D_lnkqu")
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=630771382]
 material_override = ExtResource("2_lnkqu")
 mesh = ExtResource("3_4wyn1")
-skeleton = NodePath("")
 
 [node name="StructureProbe1" type="Marker3D" parent="." unique_id=1896273820]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.076)
