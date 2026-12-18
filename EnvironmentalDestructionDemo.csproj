@@ -2,8 +2,24 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <EnableDynamicLoading>true</EnableDynamicLoading>
+    <DefaultItemExcludes>$(DefaultItemExcludes);build/**;build-manifold/**;submodules/**;native/**;.godot/**</DefaultItemExcludes>
   </PropertyGroup>
+
   <ItemGroup>
-    <PackageReference Include="ManifoldNET" Version="1.0.7-alpha" />
+    <ProjectReference Include="submodules\manifold-csharp\bindings\csharp\ManifoldNET\ManifoldNET.csproj" />
+
+    <Content Include="build-manifold\bin\Release\manifoldc.dll"
+             Link="manifoldc.dll"
+             CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Asmichi.InjectNativeFileDepsHack" Version="0.2.0"
+                      PrivateAssets="all"
+                      IncludeAssets="runtime;build;native;contentfiles;analyzers" />
+
+    <InjectNativeFileDepsHack Include="$(MSBuildProjectDirectory)\build-manifold\bin\Release\manifoldc.dll">
+      <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    </InjectNativeFileDepsHack>
   </ItemGroup>
 </Project>

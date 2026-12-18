@@ -19,6 +19,6 @@
 ### credits  
 
 > godot engine https://godotengine.org/  
-> manifoldnet (csharp bindings for manifold) https://github.com/weianweigan/manifold-csharp  
+> manifold (via c# bindings) https://github.com/mclaager/manifold-csharp  
 > awesome free texture library https://cc0texture.space/  
 > source code pro font https://fonts.google.com/specimen/Source+Code+Pro  

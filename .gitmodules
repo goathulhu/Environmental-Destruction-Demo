@@ -1,0 +1,7 @@
+[submodule "submodules/manifold-csharp"]
+	path = submodules/manifold-csharp
+	url = https://github.com/mclaager/manifold-csharp.git
+	branch = manifold-3-update
+[submodule "submodules/Clipper2"]
+	path = submodules/Clipper2
+	url = https://github.com/AngusJohnson/Clipper2.git

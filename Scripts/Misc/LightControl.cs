@@ -7,7 +7,7 @@ public partial class LightControl : OmniLight3D
 	
 	[Export] float DistanceClose = 8f;
 	[Export] float StrengthClose = 256f;
-	[Export] float DistanceFar = 16f;
+	[Export] float DistanceFar = 24f;
 	[Export] float StrengthFar = 0f;
 	
 	[Export(PropertyHint.Layers3DPhysics)]

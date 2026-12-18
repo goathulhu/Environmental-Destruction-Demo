@@ -64,11 +64,11 @@ public static class MeshOp
 		
 		for (int I = 0; I < Indices.Length; I += 3)
 		{
-			Godot.Vector3 a = Transform * GetPosition(Indices[I]);
-			Godot.Vector3 b = Transform * GetPosition(Indices[I + 1]);
-			Godot.Vector3 c = Transform * GetPosition(Indices[I + 2]);
+			//Godot.Vector3 a = Transform * GetPosition(Indices[I]);
+			//Godot.Vector3 b = Transform * GetPosition(Indices[I + 1]);
+			//Godot.Vector3 c = Transform * GetPosition(Indices[I + 2]);
 			
-			Godot.Vector3 normal = (b - a).Cross(c - a).Normalized();
+			//Godot.Vector3 normal = (b - a).Cross(c - a).Normalized();
 			
 			for (int J = 0; J < 3; J++)
 			{

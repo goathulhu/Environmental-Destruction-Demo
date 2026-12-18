@@ -32,6 +32,14 @@ window/size/maximize_disabled=true
 
 project/assembly_name="EnvironmentalDestructionDemo"
 
+[file_customization]
+
+folder_colors={
+"res://build-manifold/": "gray",
+"res://build/": "gray",
+"res://submodules/": "gray"
+}
+
 [gui]
 
 theme/custom_font="uid://mn2k1hm7pdr7"
